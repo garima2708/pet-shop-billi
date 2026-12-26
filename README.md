@@ -16,6 +16,14 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Database setup and deployment
+
+Set `DATABASE_URL` to a PostgreSQL database and configure the auth environment variables from `.env.example`. For local development, `npm run db:up` starts PostgreSQL using Docker Compose.
+
+Build with `npm run build` and start with `npm start`. The Next.js server applies pending Drizzle migrations from `drizzle/` before accepting requests, then loads the seed data if all application tables are empty. `npm run dev` runs the same initialization. Startup fails if the database cannot be initialized.
+
+Existing application data is preserved across restarts. Set `SAMPLE_PASSWORD` before the first start if you want to sign in as the sample customer (`asha@example.com`) in production. Use `npm run db:seed` only to intentionally reset a development database, since that command deletes existing application data.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

@@ -3,6 +3,7 @@
 //
 // Every error is { error: { code, message, fields? } } with a matching HTTP status.
 import { z } from "zod";
+import { connection } from "next/server";
 
 export class ApiError extends Error {
   constructor(
@@ -55,6 +56,8 @@ type Handler<R extends Request, C> = (request: R, ctx: C) => Promise<Response>;
 
 export function api<R extends Request, C>(handler: Handler<R, C>): Handler<R, C> {
   return async (request, ctx) => {
+    // The API reads live database state after startup has initialized it.
+    await connection();
     try {
       return await handler(request, ctx);
     } catch (err) {

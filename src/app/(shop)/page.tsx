@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { io } from "next/cache";
 import { AskBilliHome } from "@/components/AskBilli";
 import { ProductArt } from "@/components/ProductArt";
 import { ProductCard } from "@/components/ProductCard";
@@ -8,6 +9,7 @@ import { dollars } from "@/lib/format";
 // Categories, picks (product_picks), visit fees and prices come from
 // Postgres (cached, see lib/catalog.ts).
 export default async function Home() {
+  await io();
   const [categories, foods, toys, visitTypes, pharmacy] = await Promise.all([
     getCategories(),
     getPicks("home-food"),

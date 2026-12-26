@@ -62,9 +62,9 @@ const hhmm = (mins: number) => `${String(Math.floor(mins / 60)).padStart(2, "0")
 
 // ---------- Making slots from hours ----------
 
-export async function syncSlots() {
+export async function syncSlots(database: Pick<typeof db, "select" | "transaction"> = db) {
   const now = new Date();
-  const hours = await db
+  const hours = await database
     .select({
       doctorId: s.doctorHours.doctorId,
       weekday: s.doctorHours.weekday,
@@ -94,7 +94,7 @@ export async function syncSlots() {
     `${r.doctorId}|${r.startsAt.getTime()}|${r.endsAt.getTime()}|${r.visitTypeId ?? ""}`;
   const wantedKeys = new Set(wanted.map(key));
 
-  await db.transaction(async (tx) => {
+  await database.transaction(async (tx) => {
     // One sync at a time; a second caller just skips.
     const [{ locked }] = await tx.execute<{ locked: boolean }>(sql`SELECT pg_try_advisory_xact_lock(hashtext('billi:sync-slots')) AS locked`).then((r) => r.rows);
     if (!locked) return;

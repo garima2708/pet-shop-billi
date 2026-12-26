@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ProductBuyBox } from "@/components/ProductBuyBox";
 import { ProductReviews, RatingSummaryLink } from "@/components/ProductReviews";
-import { getCategory, getProduct, getProducts } from "@/lib/catalog";
+import { getCategory, getProduct } from "@/lib/catalog";
 
 const INGREDIENTS_TITLE = { pharmacy: "Active ingredients", litter: "Materials", toys: "Materials" } as const;
 const HOW_TO_TITLE = { food: "Feeding instructions", pharmacy: "Dosage and storage", litter: "How to use", toys: "How to play" } as const;
@@ -12,11 +12,6 @@ const DELIVERY =
   "Free delivery on orders over $49, otherwise $4.95. Orders placed by 2 pm ship the same day and usually arrive in 1 to 3 business days. Changed your mind? Return unopened items within 30 days for a full refund. If your cat won't eat a food, we'll take it back opened too.";
 const RX_DELIVERY =
   "Prescription items ship once our pharmacy team has checked the prescription with your vet, usually within 1 business day. Delivery is free on orders over $49, otherwise $4.95. For safety, prescription medicine can't be returned once it has shipped.";
-
-// Built from the products table, so the build needs the database.
-export async function generateStaticParams() {
-  return (await getProducts()).map((p) => ({ slug: p.slug }));
-}
 
 export async function generateMetadata({ params }: PageProps<"/product/[slug]">): Promise<Metadata> {
   const { slug } = await params;
