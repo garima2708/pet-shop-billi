@@ -11,7 +11,7 @@ export const litterProducts: ProductData[] = [
     ingredients: "Tofu-based pellets in 1.5 mm and 2 mm widths.",
     imageUrl: "/products/yellowcult-tofu-litter-og-milky.webp",
     artKind: "sack",
-    variants: [{ sku: "yellowcult-tofu-og-milky-6-l", sizeLabel: "6 L bag", weightG: 2200, priceCents: 541 }],
+    variants: [{ sku: "yellowcult-tofu-og-milky-6-l", sizeLabel: "6 L bag", weightG: 2200, priceCents: 541, stock: 30 }],
     litter: {
       features: ["clumping", "natural"],
       materials: ["tofu"],
@@ -30,7 +30,7 @@ export const litterProducts: ProductData[] = [
     ingredients: "Tofu-based pellets in 1.5 mm and 2 mm widths. Green tea scent.",
     imageUrl: "/products/yellowcult-tofu-litter-green-tea.webp",
     artKind: "sack",
-    variants: [{ sku: "yellowcult-tofu-green-tea-6-l", sizeLabel: "6 L bag", weightG: 2200, priceCents: 522 }],
+    variants: [{ sku: "yellowcult-tofu-green-tea-6-l", sizeLabel: "6 L bag", weightG: 2200, priceCents: 522, stock: 70 }],
     litter: {
       scent: "Green tea",
       features: ["clumping", "natural", "scented"],
@@ -50,7 +50,7 @@ export const litterProducts: ProductData[] = [
     ingredients: "Mineral bentonite clay granules with lavender fragrance.",
     imageUrl: "/products/bearhugs-bentonite-cat-litter-lavender.webp",
     artKind: "sack",
-    variants: [{ sku: "bearhugs-lavender-bentonite-5-kg", sizeLabel: "5 kg bag (6 L)", weightG: 5000, priceCents: 324 }],
+    variants: [{ sku: "bearhugs-lavender-bentonite-5-kg", sizeLabel: "5 kg bag (6 L)", weightG: 5000, priceCents: 324, stock: 27 }],
     litter: {
       scent: "Lavender",
       features: ["clumping", "scented"],
@@ -69,7 +69,7 @@ export const litterProducts: ProductData[] = [
     ingredients: "Unscented mineral bentonite clay granules.",
     imageUrl: "/products/bearhugs-bentonite-cat-litter-unscented.webp",
     artKind: "sack",
-    variants: [{ sku: "bearhugs-unscented-bentonite-5-kg", sizeLabel: "5 kg bag (6 L)", weightG: 5000, priceCents: 270 }],
+    variants: [{ sku: "bearhugs-unscented-bentonite-5-kg", sizeLabel: "5 kg bag (6 L)", weightG: 5000, priceCents: 270, stock: 15 }],
     litter: {
       scent: "Unscented",
       features: ["clumping", "unscented"],
@@ -89,9 +89,9 @@ export const litterProducts: ProductData[] = [
     imageUrl: "/products/bearhugs-unscented-natural-brown-bentonite-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "bearhugs-brown-bentonite-4-5-kg", sizeLabel: "4.5 kg (5.5 L)", weightG: 4500, priceCents: 275 },
-      { sku: "bearhugs-brown-bentonite-9-kg", sizeLabel: "9 kg (11 L)", weightG: 9000, priceCents: 550 },
-      { sku: "bearhugs-brown-bentonite-12-kg", sizeLabel: "12 kg (14.6 L)", weightG: 12000, priceCents: 733 },
+      { sku: "bearhugs-brown-bentonite-4-5-kg", sizeLabel: "4.5 kg (5.5 L)", weightG: 4500, priceCents: 275, stock: 57 },
+      { sku: "bearhugs-brown-bentonite-9-kg", sizeLabel: "9 kg (11 L)", weightG: 9000, priceCents: 550, stock: 20 },
+      { sku: "bearhugs-brown-bentonite-12-kg", sizeLabel: "12 kg (14.6 L)", weightG: 12000, priceCents: 733, stock: 84 },
     ],
     litter: {
       scent: "Unscented",
@@ -111,7 +111,7 @@ export const litterProducts: ProductData[] = [
     ingredients: "Tofu litter made from soy pulp.",
     imageUrl: "/products/bearhugs-tofu-cat-litter.webp",
     artKind: "sack",
-    variants: [{ sku: "bearhugs-tofu-2-5-kg", sizeLabel: "2.5 kg bag (6 L)", weightG: 2500, priceCents: 508 }],
+    variants: [{ sku: "bearhugs-tofu-2-5-kg", sizeLabel: "2.5 kg bag (6 L)", weightG: 2500, priceCents: 508, stock: 43 }],
     litter: {
       features: ["clumping", "natural"],
       materials: ["tofu"],
@@ -131,10 +131,10 @@ export const litterProducts: ProductData[] = [
     imageUrl: "/products/bravo-eco-lit-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "bravo-eco-lit-5-kg", sizeLabel: "5 kg", weightG: 5000, priceCents: 596 },
-      { sku: "bravo-eco-lit-10-kg", sizeLabel: "10 kg", weightG: 10000, priceCents: 1135 },
-      { sku: "bravo-eco-lit-15-kg", sizeLabel: "15 kg", weightG: 15000, priceCents: 1460 },
-      { sku: "bravo-eco-lit-20-kg", sizeLabel: "20 kg", weightG: 20000, priceCents: 1839 },
+      { sku: "bravo-eco-lit-5-kg", sizeLabel: "5 kg", weightG: 5000, priceCents: 596, stock: 13 },
+      { sku: "bravo-eco-lit-10-kg", sizeLabel: "10 kg", weightG: 10000, priceCents: 1135, stock: 49 },
+      { sku: "bravo-eco-lit-15-kg", sizeLabel: "15 kg", weightG: 15000, priceCents: 1460, stock: 6 },
+      { sku: "bravo-eco-lit-20-kg", sizeLabel: "20 kg", weightG: 20000, priceCents: 1839, stock: 34 },
     ],
     litter: {
       scent: "No added fragrance",

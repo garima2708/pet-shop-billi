@@ -32,7 +32,7 @@ export const supplies: ProductData[] = [
     artKind: "sack",
     variants: [
       { sku: "arm-hammer-cloud-control-18-lb", sizeLabel: "18 lb box", weightG: 8165, priceCents: 1799, stock: 31 },
-      { sku: "arm-hammer-cloud-control-litter-37-lb-box", sizeLabel: "37 lb box", weightG: 16783, priceCents: 3499 },
+      { sku: "arm-hammer-cloud-control-litter-37-lb-box", sizeLabel: "37 lb box", weightG: 16783, priceCents: 3499, stock: 43 },
     ],
     litter: {
       scent: "Light scent",
@@ -150,7 +150,7 @@ export const supplies: ProductData[] = [
     artKind: "sack",
     variants: [
       { sku: "dr-elseys-cat-attract-clay-20-lb", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 2299, stock: 23 },
-      { sku: "dr-elseys-cat-attract-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 3199 },
+      { sku: "dr-elseys-cat-attract-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 3199, stock: 98 },
     ],
     litter: {
       features: ["clumping"],
@@ -191,7 +191,7 @@ export const supplies: ProductData[] = [
     artKind: "sack",
     variants: [
       { sku: "okocat-original-clumping-wood-13-2-lb", sizeLabel: "13.2 lb box", weightG: 5987, priceCents: 1899, stock: 18 },
-      { sku: "okocat-original-wood-litter-18-8-lb-bag", sizeLabel: "18.8 lb bag", weightG: 8528, priceCents: 2299 },
+      { sku: "okocat-original-wood-litter-18-8-lb-bag", sizeLabel: "18.8 lb bag", weightG: 8528, priceCents: 2299, stock: 76 },
     ],
     litter: {
       scent: "Natural wood",
@@ -214,7 +214,7 @@ export const supplies: ProductData[] = [
     artKind: "sack",
     variants: [
       { sku: "smartcat-unscented-grass-20-lb", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 3199, stock: 19 },
-      { sku: "smartcat-grass-clumping-litter-10-lb-bag", sizeLabel: "10 lb bag", weightG: 4536, priceCents: 1799 },
+      { sku: "smartcat-grass-clumping-litter-10-lb-bag", sizeLabel: "10 lb bag", weightG: 4536, priceCents: 1799, stock: 19 },
     ],
     litter: {
       scent: "Unscented",

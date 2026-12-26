@@ -43,6 +43,13 @@
       "when": 1798298644649,
       "tag": "0005_product_webp_urls",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798321475864,
+      "tag": "0006_random_stock",
+      "breakpoints": true
     }
   ]
 }

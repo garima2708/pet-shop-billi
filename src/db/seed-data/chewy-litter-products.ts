@@ -12,7 +12,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/fresh-step-multi-cat-febreze-freshness-extra-strength-formula-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "fresh-step-multi-cat-febreze-freshness-extra-strength-formula-clumping-cat-litter-9-5-lb-bag-4-count", sizeLabel: "9.5 lb bag, 4 count", weightG: 17236, packCount: 4, priceCents: 2197 },
+      { sku: "fresh-step-multi-cat-febreze-freshness-extra-strength-formula-clumping-cat-litter-9-5-lb-bag-4-count", sizeLabel: "9.5 lb bag, 4 count", weightG: 17236, packCount: 4, priceCents: 2197, stock: 56 },
     ],
     litter: {
       scent: "Febreze freshness",
@@ -31,7 +31,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/arm-and-hammer-litter-slide-multi-cat-scented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "arm-and-hammer-litter-slide-multi-cat-scented-clumping-clay-cat-litter-38-lb-box", sizeLabel: "38 lb box", weightG: 17237, priceCents: 2679 },
+      { sku: "arm-and-hammer-litter-slide-multi-cat-scented-clumping-clay-cat-litter-38-lb-box", sizeLabel: "38 lb box", weightG: 17237, priceCents: 2679, stock: 65 },
     ],
     litter: {
       scent: "Scented",
@@ -50,7 +50,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/tidy-cats-24-7-performance-scented-non-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "tidy-cats-24-7-performance-scented-non-clumping-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 1239 },
+      { sku: "tidy-cats-24-7-performance-scented-non-clumping-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 1239, stock: 9 },
     ],
     litter: {
       scent: "Scented",
@@ -69,8 +69,8 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/scoop-away-meadow-fresh-scented-multi-cat-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "scoop-away-meadow-fresh-scented-multi-cat-clumping-clay-cat-litter-38-lb-bag", sizeLabel: "38 lb bag", weightG: 17237, priceCents: 1647 },
-      { sku: "scoop-away-meadow-fresh-scented-multi-cat-clumping-clay-cat-litter-25-lb-box", sizeLabel: "25 lb box", weightG: 11340, priceCents: 1199 },
+      { sku: "scoop-away-meadow-fresh-scented-multi-cat-clumping-clay-cat-litter-38-lb-bag", sizeLabel: "38 lb bag", weightG: 17237, priceCents: 1647, stock: 32 },
+      { sku: "scoop-away-meadow-fresh-scented-multi-cat-clumping-clay-cat-litter-25-lb-box", sizeLabel: "25 lb box", weightG: 11340, priceCents: 1199, stock: 56 },
     ],
     litter: {
       scent: "Meadow Fresh",
@@ -89,7 +89,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/tidy-cats-glade-clear-springs-scented-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "tidy-cats-glade-clear-springs-scented-clumping-cat-litter-35-lb-pail", sizeLabel: "35 lb pail", weightG: 15876, priceCents: 1969 },
+      { sku: "tidy-cats-glade-clear-springs-scented-clumping-cat-litter-35-lb-pail", sizeLabel: "35 lb pail", weightG: 15876, priceCents: 1969, stock: 17 },
     ],
     litter: {
       scent: "Clear Springs",
@@ -108,7 +108,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/fresh-step-premium-febreze-freshness-scented-multi-cat-non-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "fresh-step-premium-febreze-freshness-scented-multi-cat-non-clumping-clay-cat-litter-21-lb-bag", sizeLabel: "21 lb bag", weightG: 9525, priceCents: 899 },
+      { sku: "fresh-step-premium-febreze-freshness-scented-multi-cat-non-clumping-clay-cat-litter-21-lb-bag", sizeLabel: "21 lb bag", weightG: 9525, priceCents: 899, stock: 6 },
     ],
     litter: {
       scent: "Febreze freshness",
@@ -127,7 +127,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/chewy-made-crystal-scented-non-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "chewy-made-crystal-scented-non-clumping-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 1649 },
+      { sku: "chewy-made-crystal-scented-non-clumping-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 1649, stock: 63 },
     ],
     litter: {
       scent: "Scented",
@@ -146,7 +146,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/chewy-made-all-natural-pine-pellet-non-clumping-wood-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "chewy-made-all-natural-pine-pellet-non-clumping-wood-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 1999 },
+      { sku: "chewy-made-all-natural-pine-pellet-non-clumping-wood-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 1999, stock: 40 },
     ],
     litter: {
       features: ["natural"],
@@ -164,7 +164,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/chewy-made-multi-cat-fresh-scented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "chewy-made-multi-cat-fresh-scented-clumping-clay-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 1899 },
+      { sku: "chewy-made-multi-cat-fresh-scented-clumping-clay-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 1899, stock: 24 },
     ],
     litter: {
       scent: "Fresh scent",
@@ -183,7 +183,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/arm-and-hammer-litter-multi-cat-strength-clean-burst-clumping-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "arm-and-hammer-litter-multi-cat-strength-clean-burst-clumping-litter-40-lb-box", sizeLabel: "40 lb box", weightG: 18144, priceCents: 1994 },
+      { sku: "arm-and-hammer-litter-multi-cat-strength-clean-burst-clumping-litter-40-lb-box", sizeLabel: "40 lb box", weightG: 18144, priceCents: 1994, stock: 98 },
     ],
     litter: {
       scent: "Clean Burst",
@@ -202,7 +202,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/cat-s-pride-antibacterial-lightweight-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "cat-s-pride-antibacterial-lightweight-clumping-cat-litter-12-lb-jug", sizeLabel: "12 lb jug", weightG: 5443, priceCents: 948 },
+      { sku: "cat-s-pride-antibacterial-lightweight-clumping-cat-litter-12-lb-jug", sizeLabel: "12 lb jug", weightG: 5443, priceCents: 948, stock: 79 },
     ],
     litter: {
       features: ["clumping", "lightweight"],
@@ -220,7 +220,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/chewy-made-multi-cat-unscented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "chewy-made-multi-cat-unscented-clumping-clay-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 1899 },
+      { sku: "chewy-made-multi-cat-unscented-clumping-clay-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 1899, stock: 26 },
     ],
     litter: {
       scent: "Unscented",
@@ -239,7 +239,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/prettylitter-health-monitoring-unscented-non-clumping-crystal-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "prettylitter-health-monitoring-unscented-non-clumping-crystal-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 2473 },
+      { sku: "prettylitter-health-monitoring-unscented-non-clumping-crystal-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 2473, stock: 49 },
     ],
     litter: {
       scent: "Unscented",
@@ -258,7 +258,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/chewy-made-odor-defense-unscented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "chewy-made-odor-defense-unscented-clumping-clay-cat-litter-35-lb-bag", sizeLabel: "35 lb bag", weightG: 15876, priceCents: 1749 },
+      { sku: "chewy-made-odor-defense-unscented-clumping-clay-cat-litter-35-lb-bag", sizeLabel: "35 lb bag", weightG: 15876, priceCents: 1749, stock: 27 },
     ],
     litter: {
       scent: "Unscented",
@@ -277,7 +277,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/fresh-step-simply-unscented-multi-cat-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "fresh-step-simply-unscented-multi-cat-clumping-cat-litter-9-5-lb-bag-4-count", sizeLabel: "9.5 lb bag, 4 count", weightG: 17236, packCount: 4, priceCents: 2197 },
+      { sku: "fresh-step-simply-unscented-multi-cat-clumping-cat-litter-9-5-lb-bag-4-count", sizeLabel: "9.5 lb bag, 4 count", weightG: 17236, packCount: 4, priceCents: 2197, stock: 39 },
     ],
     litter: {
       scent: "Unscented",
@@ -296,7 +296,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/tidy-cats-breeze-unscented-cat-litter-pellets.webp",
     artKind: "sack",
     variants: [
-      { sku: "tidy-cats-breeze-unscented-cat-litter-pellets-7-lb-bag", sizeLabel: "7 lb bag", weightG: 3175, priceCents: 1819 },
+      { sku: "tidy-cats-breeze-unscented-cat-litter-pellets-7-lb-bag", sizeLabel: "7 lb bag", weightG: 3175, priceCents: 1819, stock: 39 },
     ],
     litter: {
       scent: "Unscented",
@@ -315,7 +315,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/arm-and-hammer-litter-clump-and-seal-multi-cat-scented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "arm-and-hammer-litter-clump-and-seal-multi-cat-scented-clumping-clay-cat-litter-28-lb-box", sizeLabel: "28 lb box", weightG: 12701, priceCents: 1999 },
+      { sku: "arm-and-hammer-litter-clump-and-seal-multi-cat-scented-clumping-clay-cat-litter-28-lb-box", sizeLabel: "28 lb box", weightG: 12701, priceCents: 1999, stock: 34 },
     ],
     litter: {
       scent: "Scented",
@@ -334,7 +334,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/tidy-cats-24-7-performance-odor-control-scented-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "tidy-cats-24-7-performance-odor-control-scented-clumping-cat-litter-34-lb-pail-refill-bag", sizeLabel: "34 lb pail refill bag", weightG: 15422, priceCents: 1768 },
+      { sku: "tidy-cats-24-7-performance-odor-control-scented-clumping-cat-litter-34-lb-pail-refill-bag", sizeLabel: "34 lb pail refill bag", weightG: 15422, priceCents: 1768, stock: 77 },
     ],
     litter: {
       scent: "Scented",
@@ -353,7 +353,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/world-s-best-comfort-care-unscented-clumping-corn-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "world-s-best-comfort-care-unscented-clumping-corn-litter-28-lb-bag", sizeLabel: "28 lb bag", weightG: 12701, priceCents: 3599 },
+      { sku: "world-s-best-comfort-care-unscented-clumping-corn-litter-28-lb-bag", sizeLabel: "28 lb bag", weightG: 12701, priceCents: 3599, stock: 41 },
     ],
     litter: {
       scent: "Unscented",
@@ -372,7 +372,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/tidy-cats-lightweight-free-and-clean-unscented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "tidy-cats-lightweight-free-and-clean-unscented-clumping-clay-cat-litter-8-5-lb-jug-case-of-2", sizeLabel: "8.5 lb jug, case of 2", weightG: 7712, packCount: 2, priceCents: 2497 },
+      { sku: "tidy-cats-lightweight-free-and-clean-unscented-clumping-clay-cat-litter-8-5-lb-jug-case-of-2", sizeLabel: "8.5 lb jug, case of 2", weightG: 7712, packCount: 2, priceCents: 2497, stock: 83 },
     ],
     litter: {
       scent: "Unscented",
@@ -391,7 +391,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/catalyst-pet-multi-cat-natural-lightweight-clumping-pine-wood-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "catalyst-pet-multi-cat-natural-lightweight-clumping-pine-wood-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 2624 },
+      { sku: "catalyst-pet-multi-cat-natural-lightweight-clumping-pine-wood-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 2624, stock: 16 },
     ],
     litter: {
       features: ["clumping", "lightweight", "natural"],
@@ -409,7 +409,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/arm-and-hammer-litter-super-scoop-unscented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "arm-and-hammer-litter-super-scoop-unscented-clumping-clay-cat-litter-40-lb-box", sizeLabel: "40 lb box", weightG: 18144, priceCents: 1999 },
+      { sku: "arm-and-hammer-litter-super-scoop-unscented-clumping-clay-cat-litter-40-lb-box", sizeLabel: "40 lb box", weightG: 18144, priceCents: 1999, stock: 69 },
     ],
     litter: {
       scent: "Unscented",
@@ -428,7 +428,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/naturally-fresh-multi-cat-unscented-clumping-walnut-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "naturally-fresh-multi-cat-unscented-clumping-walnut-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 4097 },
+      { sku: "naturally-fresh-multi-cat-unscented-clumping-walnut-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 4097, stock: 12 },
     ],
     litter: {
       scent: "Unscented",
@@ -447,7 +447,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/tidy-cats-glade-clear-springs-scented-odor-control-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "tidy-cats-glade-clear-springs-scented-odor-control-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 739 },
+      { sku: "tidy-cats-glade-clear-springs-scented-odor-control-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 739, stock: 15 },
     ],
     litter: {
       scent: "Clear Springs",
@@ -466,7 +466,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/arm-and-hammer-litter-double-duty-scented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "arm-and-hammer-litter-double-duty-scented-clumping-clay-cat-litter-40-lb-box", sizeLabel: "40 lb box", weightG: 18144, priceCents: 1999 },
+      { sku: "arm-and-hammer-litter-double-duty-scented-clumping-clay-cat-litter-40-lb-box", sizeLabel: "40 lb box", weightG: 18144, priceCents: 1999, stock: 15 },
     ],
     litter: {
       scent: "Scented",
@@ -485,7 +485,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/tidy-cats-4-in-1-scented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "tidy-cats-4-in-1-scented-clumping-clay-cat-litter-35-lb-pail", sizeLabel: "35 lb pail", weightG: 15876, priceCents: 1969 },
+      { sku: "tidy-cats-4-in-1-scented-clumping-clay-cat-litter-35-lb-pail", sizeLabel: "35 lb pail", weightG: 15876, priceCents: 1969, stock: 33 },
     ],
     litter: {
       scent: "Scented",
@@ -504,7 +504,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/prettylitter-health-monitoring-lotus-flower-scented-non-clumping-crystal-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "prettylitter-health-monitoring-lotus-flower-scented-non-clumping-crystal-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 2473 },
+      { sku: "prettylitter-health-monitoring-lotus-flower-scented-non-clumping-crystal-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 2473, stock: 56 },
     ],
     litter: {
       scent: "Lotus flower",
@@ -523,7 +523,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/fresh-step-clean-paws-unscented-multi-cat-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "fresh-step-clean-paws-unscented-multi-cat-clumping-clay-cat-litter-22-lb-box", sizeLabel: "22 lb box", weightG: 9979, priceCents: 1749 },
+      { sku: "fresh-step-clean-paws-unscented-multi-cat-clumping-clay-cat-litter-22-lb-box", sizeLabel: "22 lb box", weightG: 9979, priceCents: 1749, stock: 68 },
     ],
     litter: {
       scent: "Unscented",
@@ -542,7 +542,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/chewy-made-unscented-non-clumping-recycled-paper-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "chewy-made-unscented-non-clumping-recycled-paper-cat-litter-25-lb-bag", sizeLabel: "25 lb bag", weightG: 11340, priceCents: 1899 },
+      { sku: "chewy-made-unscented-non-clumping-recycled-paper-cat-litter-25-lb-bag", sizeLabel: "25 lb bag", weightG: 11340, priceCents: 1899, stock: 14 },
     ],
     litter: {
       scent: "Unscented",
@@ -561,7 +561,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/arm-and-hammer-litter-slide-easy-clean-up-clumping-cat-litter-non-stop-odor-control.webp",
     artKind: "sack",
     variants: [
-      { sku: "arm-and-hammer-litter-slide-easy-clean-up-clumping-cat-litter-non-stop-odor-control-28-lb-box", sizeLabel: "28 lb box", weightG: 12701, priceCents: 1999 },
+      { sku: "arm-and-hammer-litter-slide-easy-clean-up-clumping-cat-litter-non-stop-odor-control-28-lb-box", sizeLabel: "28 lb box", weightG: 12701, priceCents: 1999, stock: 46 },
     ],
     litter: {
       features: ["clumping"],
@@ -579,7 +579,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/dr-elsey-s-clean-tracks-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "dr-elsey-s-clean-tracks-clumping-clay-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 2299 },
+      { sku: "dr-elsey-s-clean-tracks-clumping-clay-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 2299, stock: 98 },
     ],
     litter: {
       features: ["clumping"],
@@ -597,7 +597,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/swheat-scoop-multi-cat-natural-clumping-wheat-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "swheat-scoop-multi-cat-natural-clumping-wheat-cat-litter-28-lb-bag", sizeLabel: "28 lb bag", weightG: 12701, priceCents: 3199 },
+      { sku: "swheat-scoop-multi-cat-natural-clumping-wheat-cat-litter-28-lb-bag", sizeLabel: "28 lb bag", weightG: 12701, priceCents: 3199, stock: 45 },
     ],
     litter: {
       features: ["clumping", "natural"],
@@ -615,7 +615,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/chewy-made-lightweight-unscented-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "chewy-made-lightweight-unscented-clumping-cat-litter-9-lb-jug", sizeLabel: "9 lb jug", weightG: 4082, priceCents: 899 },
+      { sku: "chewy-made-lightweight-unscented-clumping-cat-litter-9-lb-jug", sizeLabel: "9 lb jug", weightG: 4082, priceCents: 899, stock: 13 },
     ],
     litter: {
       scent: "Unscented",
@@ -634,7 +634,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/scoop-away-clumping-unscented-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "scoop-away-clumping-unscented-cat-litter-25-lb-box", sizeLabel: "25 lb box", weightG: 11340, priceCents: 1349 },
+      { sku: "scoop-away-clumping-unscented-cat-litter-25-lb-box", sizeLabel: "25 lb box", weightG: 11340, priceCents: 1349, stock: 66 },
     ],
     litter: {
       scent: "Unscented",
@@ -653,7 +653,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/tidy-cats-instant-action-non-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "tidy-cats-instant-action-non-clumping-clay-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 739 },
+      { sku: "tidy-cats-instant-action-non-clumping-clay-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 739, stock: 57 },
     ],
     litter: {
       features: [],
@@ -671,7 +671,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/tidy-cats-bahama-sunset-odor-control-formula-scented-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "tidy-cats-bahama-sunset-odor-control-formula-scented-clumping-cat-litter-35-lb-pail", sizeLabel: "35 lb pail", weightG: 15876, priceCents: 1968 },
+      { sku: "tidy-cats-bahama-sunset-odor-control-formula-scented-clumping-cat-litter-35-lb-pail", sizeLabel: "35 lb pail", weightG: 15876, priceCents: 1968, stock: 100 },
     ],
     litter: {
       scent: "Bahama Sunset",
@@ -690,8 +690,8 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/arm-and-hammer-litter-naturals-scented-clumping-corn-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "arm-and-hammer-litter-naturals-scented-clumping-corn-cat-litter-9-lb-bag", sizeLabel: "9 lb bag", weightG: 4082, priceCents: 1087 },
-      { sku: "arm-and-hammer-litter-naturals-scented-clumping-corn-cat-litter-18-lb-bag", sizeLabel: "18 lb bag", weightG: 8165, priceCents: 1999 },
+      { sku: "arm-and-hammer-litter-naturals-scented-clumping-corn-cat-litter-9-lb-bag", sizeLabel: "9 lb bag", weightG: 4082, priceCents: 1087, stock: 32 },
+      { sku: "arm-and-hammer-litter-naturals-scented-clumping-corn-cat-litter-18-lb-bag", sizeLabel: "18 lb bag", weightG: 8165, priceCents: 1999, stock: 74 },
     ],
     litter: {
       scent: "Scented",
@@ -710,7 +710,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/fresh-news-unscented-non-clumping-paper-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "fresh-news-unscented-non-clumping-paper-cat-litter-25-lb-bag", sizeLabel: "25 lb bag", weightG: 11340, priceCents: 2299 },
+      { sku: "fresh-news-unscented-non-clumping-paper-cat-litter-25-lb-bag", sizeLabel: "25 lb bag", weightG: 11340, priceCents: 2299, stock: 63 },
     ],
     litter: {
       scent: "Unscented",
@@ -729,7 +729,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/fresh-step-heavy-duty-febreze-freshness-odor-control-multi-cat-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "fresh-step-heavy-duty-febreze-freshness-odor-control-multi-cat-clump-1-9-5-lb-bag-4-count", sizeLabel: "9.5 lb bag, 4 count", weightG: 17236, packCount: 4, priceCents: 2683 },
+      { sku: "fresh-step-heavy-duty-febreze-freshness-odor-control-multi-cat-clump-1-9-5-lb-bag-4-count", sizeLabel: "9.5 lb bag, 4 count", weightG: 17236, packCount: 4, priceCents: 2683, stock: 23 },
     ],
     litter: {
       scent: "Febreze freshness",
@@ -748,7 +748,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/world-s-best-low-tracking-and-dust-control-multiple-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "world-s-best-low-tracking-and-dust-control-multiple-cat-litter-28-lb", sizeLabel: "28 lb", weightG: 12701, priceCents: 3495 },
+      { sku: "world-s-best-low-tracking-and-dust-control-multiple-cat-litter-28-lb", sizeLabel: "28 lb", weightG: 12701, priceCents: 3495, stock: 30 },
     ],
     litter: {
       features: [],
@@ -766,7 +766,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/frisco-relaxing-chamomile-and-rose-scented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "frisco-relaxing-chamomile-and-rose-scented-clumping-clay-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 1099 },
+      { sku: "frisco-relaxing-chamomile-and-rose-scented-clumping-clay-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 1099, stock: 17 },
     ],
     litter: {
       scent: "Chamomile and rose",
@@ -785,7 +785,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/catalyst-pet-healthy-formula-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "catalyst-pet-healthy-formula-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 2499 },
+      { sku: "catalyst-pet-healthy-formula-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 2499, stock: 58 },
     ],
     litter: {
       features: [],
@@ -803,7 +803,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/tidy-cats-lightweight-with-glade-scented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "tidy-cats-lightweight-with-glade-scented-clumping-clay-cat-litter-8-5-lb-jug-case-of-2", sizeLabel: "8.5 lb jug, case of 2", weightG: 7712, packCount: 2, priceCents: 2994 },
+      { sku: "tidy-cats-lightweight-with-glade-scented-clumping-clay-cat-litter-8-5-lb-jug-case-of-2", sizeLabel: "8.5 lb jug, case of 2", weightG: 7712, packCount: 2, priceCents: 2994, stock: 87 },
     ],
     litter: {
       scent: "Scented",
@@ -822,8 +822,8 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/premium-choice-carefree-unscented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "premium-choice-carefree-unscented-clumping-clay-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 2104 },
-      { sku: "premium-choice-carefree-unscented-clumping-clay-cat-litter-25-lb-bag", sizeLabel: "25 lb bag", weightG: 11340, priceCents: 1561 },
+      { sku: "premium-choice-carefree-unscented-clumping-clay-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 2104, stock: 48 },
+      { sku: "premium-choice-carefree-unscented-clumping-clay-cat-litter-25-lb-bag", sizeLabel: "25 lb bag", weightG: 11340, priceCents: 1561, stock: 22 },
     ],
     litter: {
       scent: "Unscented",
@@ -842,7 +842,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/tidy-cats-odor-control-scented-clumping-cat-litter-designed-for-litter-robot.webp",
     artKind: "sack",
     variants: [
-      { sku: "tidy-cats-odor-control-scented-clumping-cat-litter-designed-for-litter-robot-22-lb-box", sizeLabel: "22 lb box", weightG: 9979, priceCents: 1998 },
+      { sku: "tidy-cats-odor-control-scented-clumping-cat-litter-designed-for-litter-robot-22-lb-box", sizeLabel: "22 lb box", weightG: 9979, priceCents: 1998, stock: 20 },
     ],
     litter: {
       scent: "Scented",
@@ -861,8 +861,8 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/cat-s-pride-complete-care-premium-lightweight-multi-cat-clumping-litter-unscented.webp",
     artKind: "sack",
     variants: [
-      { sku: "cat-s-pride-complete-care-premium-lightweight-multi-cat-clumping-litter-unscented-10-lb-jug", sizeLabel: "10 lb jug", weightG: 4536, priceCents: 1348 },
-      { sku: "cat-s-pride-complete-care-premium-lightweight-multi-cat-clumping-litter-unscented-18-lb-bag", sizeLabel: "18 lb bag", weightG: 8165, priceCents: 1789 },
+      { sku: "cat-s-pride-complete-care-premium-lightweight-multi-cat-clumping-litter-unscented-10-lb-jug", sizeLabel: "10 lb jug", weightG: 4536, priceCents: 1348, stock: 30 },
+      { sku: "cat-s-pride-complete-care-premium-lightweight-multi-cat-clumping-litter-unscented-18-lb-bag", sizeLabel: "18 lb bag", weightG: 8165, priceCents: 1789, stock: 78 },
     ],
     litter: {
       scent: "Unscented",
@@ -881,7 +881,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/arm-and-hammer-clump-and-seal-complete-fresh-home-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "arm-and-hammer-litter-clump-and-seal-complete-odor-sealing-clumping-1-28-lb-box", sizeLabel: "28 lb box", weightG: 12701, priceCents: 2599 },
+      { sku: "arm-and-hammer-litter-clump-and-seal-complete-odor-sealing-clumping-1-28-lb-box", sizeLabel: "28 lb box", weightG: 12701, priceCents: 2599, stock: 36 },
     ],
     litter: {
       features: ["clumping"],
@@ -899,7 +899,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/sustainably-yours-mixed-grain-formula-unscented-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "sustainably-yours-mixed-grain-formula-unscented-clumping-cat-litter-10-lb-bag", sizeLabel: "10 lb bag", weightG: 4536, priceCents: 2089 },
+      { sku: "sustainably-yours-mixed-grain-formula-unscented-clumping-cat-litter-10-lb-bag", sizeLabel: "10 lb bag", weightG: 4536, priceCents: 2089, stock: 50 },
     ],
     litter: {
       scent: "Unscented",
@@ -918,7 +918,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/fresh-step-extreme-febreze-freshness-scented-multi-cat-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "fresh-step-extreme-febreze-freshness-scented-multi-cat-clumping-clay-cat-litter-9-5-lb-bag-4-count", sizeLabel: "9.5 lb bag, 4 count", weightG: 17236, packCount: 4, priceCents: 2197 },
+      { sku: "fresh-step-extreme-febreze-freshness-scented-multi-cat-clumping-clay-cat-litter-9-5-lb-bag-4-count", sizeLabel: "9.5 lb bag, 4 count", weightG: 17236, packCount: 4, priceCents: 2197, stock: 22 },
     ],
     litter: {
       scent: "Febreze freshness",
@@ -937,7 +937,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/world-s-best-lavender-scented-clumping-corn-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "world-s-best-lavender-scented-clumping-corn-cat-litter-28-lb-bag", sizeLabel: "28 lb bag", weightG: 12701, priceCents: 3499 },
+      { sku: "world-s-best-lavender-scented-clumping-corn-cat-litter-28-lb-bag", sizeLabel: "28 lb bag", weightG: 12701, priceCents: 3499, stock: 37 },
     ],
     litter: {
       scent: "Lavender",
@@ -956,7 +956,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/chewy-made-lightweight-floral-scented-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "chewy-made-lightweight-floral-scented-clumping-cat-litter-9-lb-jug", sizeLabel: "9 lb jug", weightG: 4082, priceCents: 899 },
+      { sku: "chewy-made-lightweight-floral-scented-clumping-cat-litter-9-lb-jug", sizeLabel: "9 lb jug", weightG: 4082, priceCents: 899, stock: 97 },
     ],
     litter: {
       scent: "Floral",
@@ -975,7 +975,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/okocat-mini-pellets-unscented-clumping-wood-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "okocat-mini-pellets-unscented-clumping-wood-cat-litter-21-5-lb-bag", sizeLabel: "21.5 lb bag", weightG: 9752, priceCents: 2499 },
+      { sku: "okocat-mini-pellets-unscented-clumping-wood-cat-litter-21-5-lb-bag", sizeLabel: "21.5 lb bag", weightG: 9752, priceCents: 2499, stock: 81 },
     ],
     litter: {
       scent: "Unscented",
@@ -994,7 +994,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/dr-elsey-s-r-and-r-stress-reducing-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "dr-elsey-s-r-and-r-stress-reducing-clumping-clay-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 1699 },
+      { sku: "dr-elsey-s-r-and-r-stress-reducing-clumping-clay-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 1699, stock: 37 },
     ],
     litter: {
       features: ["clumping"],
@@ -1012,7 +1012,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/cat-s-pride-max-power-ultraclean-low-tracking-multi-cat-clumping-litter-unscented.webp",
     artKind: "sack",
     variants: [
-      { sku: "cat-s-pride-max-power-ultraclean-low-tracking-multi-cat-clumping-litter-unscented-15-lb-jug", sizeLabel: "15 lb jug", weightG: 6804, priceCents: 1598 },
+      { sku: "cat-s-pride-max-power-ultraclean-low-tracking-multi-cat-clumping-litter-unscented-15-lb-jug", sizeLabel: "15 lb jug", weightG: 6804, priceCents: 1598, stock: 94 },
     ],
     litter: {
       scent: "Unscented",
@@ -1031,7 +1031,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/sustainably-yours-small-grain-formula-unscented-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "sustainably-yours-small-grain-formula-unscented-clumping-cat-litter-10-lb-bag", sizeLabel: "10 lb bag", weightG: 4536, priceCents: 2199 },
+      { sku: "sustainably-yours-small-grain-formula-unscented-clumping-cat-litter-10-lb-bag", sizeLabel: "10 lb bag", weightG: 4536, priceCents: 2199, stock: 19 },
     ],
     litter: {
       scent: "Unscented",
@@ -1050,7 +1050,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/dr-elsey-s-paw-sensitive-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "dr-elsey-s-paw-sensitive-clumping-clay-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 1399 },
+      { sku: "dr-elsey-s-paw-sensitive-clumping-clay-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 1399, stock: 29 },
     ],
     litter: {
       features: ["clumping"],
@@ -1068,7 +1068,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/arm-and-hammer-litter-forever-fresh-lavender-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "arm-and-hammer-litter-forever-fresh-lavender-clumping-cat-litter-18-lb-box", sizeLabel: "18 lb box", weightG: 8165, priceCents: 1599 },
+      { sku: "arm-and-hammer-litter-forever-fresh-lavender-clumping-cat-litter-18-lb-box", sizeLabel: "18 lb box", weightG: 8165, priceCents: 1599, stock: 57 },
     ],
     litter: {
       scent: "Lavender",
@@ -1087,7 +1087,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/petsafe-scoopfree-premium-crystal-original-scented-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "petsafe-scoopfree-premium-crystal-original-scented-cat-litter-2-count", sizeLabel: "2 count", packCount: 2, priceCents: 2499 },
+      { sku: "petsafe-scoopfree-premium-crystal-original-scented-cat-litter-2-count", sizeLabel: "2 count", packCount: 2, priceCents: 2499, stock: 21 },
     ],
     litter: {
       scent: "Original scent",
@@ -1106,7 +1106,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/prettylitter-clumping-health-monitoring-unscented-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "prettylitter-clumping-health-monitoring-unscented-cat-litter-10-lb-bag", sizeLabel: "10 lb bag", weightG: 4536, priceCents: 3397 },
+      { sku: "prettylitter-clumping-health-monitoring-unscented-cat-litter-10-lb-bag", sizeLabel: "10 lb bag", weightG: 4536, priceCents: 3397, stock: 36 },
     ],
     litter: {
       scent: "Unscented",
@@ -1125,7 +1125,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/fresh-step-clean-paws-febreze-freshness-scented-multi-cat-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "fresh-step-clean-paws-febreze-freshness-scented-multi-cat-clumping-cat-litter-22-lb-box", sizeLabel: "22 lb box", weightG: 9979, priceCents: 1899 },
+      { sku: "fresh-step-clean-paws-febreze-freshness-scented-multi-cat-clumping-cat-litter-22-lb-box", sizeLabel: "22 lb box", weightG: 9979, priceCents: 1899, stock: 96 },
     ],
     litter: {
       scent: "Febreze freshness",
@@ -1144,7 +1144,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/paco-and-pepper-made-from-olive-pits-0-dust-natural-unscented-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "paco-and-pepper-made-from-olive-pits-0-dust-natural-unscented-clumping-cat-litter-11-5-lb-bag", sizeLabel: "11.5 lb bag", weightG: 5216, priceCents: 1999 },
+      { sku: "paco-and-pepper-made-from-olive-pits-0-dust-natural-unscented-clumping-cat-litter-11-5-lb-bag", sizeLabel: "11.5 lb bag", weightG: 5216, priceCents: 1999, stock: 12 },
     ],
     litter: {
       scent: "Unscented",
@@ -1163,7 +1163,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/scoop-away-clump-and-lock-fresh-spring-air-scented-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "scoop-away-clump-and-lock-fresh-spring-air-scented-cat-litter-14-lb-box", sizeLabel: "14 lb box", weightG: 6350, priceCents: 999 },
+      { sku: "scoop-away-clump-and-lock-fresh-spring-air-scented-cat-litter-14-lb-box", sizeLabel: "14 lb box", weightG: 6350, priceCents: 999, stock: 19 },
     ],
     litter: {
       scent: "Fresh Spring Air",
@@ -1182,7 +1182,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/ever-clean-everfresh-unscented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "ever-clean-everfresh-unscented-clumping-clay-cat-litter-25-lb-box", sizeLabel: "25 lb box", weightG: 11340, priceCents: 2689 },
+      { sku: "ever-clean-everfresh-unscented-clumping-clay-cat-litter-25-lb-box", sizeLabel: "25 lb box", weightG: 11340, priceCents: 2689, stock: 12 },
     ],
     litter: {
       scent: "Unscented",
@@ -1201,7 +1201,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/cat-s-pride-max-power-total-odor-control-scented-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "cat-s-pride-max-power-total-odor-control-scented-clumping-cat-litter-15-lb-jug", sizeLabel: "15 lb jug", weightG: 6804, priceCents: 1378 },
+      { sku: "cat-s-pride-max-power-total-odor-control-scented-clumping-cat-litter-15-lb-jug", sizeLabel: "15 lb jug", weightG: 6804, priceCents: 1378, stock: 26 },
     ],
     litter: {
       scent: "Scented",
@@ -1220,7 +1220,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/dr-elsey-s-ultra-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "dr-elsey-s-ultra-clumping-clay-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 2499 },
+      { sku: "dr-elsey-s-ultra-clumping-clay-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 2499, stock: 72 },
     ],
     litter: {
       features: ["clumping"],
@@ -1238,8 +1238,8 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/petsafe-scoopfree-premium-fresh-crystal-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "petsafe-scoopfree-premium-fresh-crystal-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 2299 },
-      { sku: "petsafe-scoopfree-premium-fresh-crystal-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 4695 },
+      { sku: "petsafe-scoopfree-premium-fresh-crystal-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 2299, stock: 21 },
+      { sku: "petsafe-scoopfree-premium-fresh-crystal-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 4695, stock: 6 },
     ],
     litter: {
       features: ["crystal"],
@@ -1257,7 +1257,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/tidy-cats-performance-plus-tidy-feet-low-tracking-unscented-clumping-multi-cat-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "tidy-cats-performance-plus-tidy-feet-low-tracking-unscented-clumping-1-20-lb-jug-case-of-2", sizeLabel: "20 lb jug, case of 2", weightG: 18144, packCount: 2, priceCents: 3056 },
+      { sku: "tidy-cats-performance-plus-tidy-feet-low-tracking-unscented-clumping-1-20-lb-jug-case-of-2", sizeLabel: "20 lb jug, case of 2", weightG: 18144, packCount: 2, priceCents: 3056, stock: 76 },
     ],
     litter: {
       scent: "Unscented",
@@ -1276,7 +1276,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/tidy-cats-breeze-cat-litter-enhanced-pellets-refill.webp",
     artKind: "sack",
     variants: [
-      { sku: "tidy-cats-breeze-cat-litter-enhanced-pellets-refill-7-lb-bag", sizeLabel: "7 lb bag", weightG: 3175, priceCents: 2117 },
+      { sku: "tidy-cats-breeze-cat-litter-enhanced-pellets-refill-7-lb-bag", sizeLabel: "7 lb bag", weightG: 3175, priceCents: 2117, stock: 37 },
     ],
     litter: {
       features: [],
@@ -1294,7 +1294,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/tuft-and-paw-really-great-cat-litter-odorstop-low-tracking-mixed-tofu-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "tuft-and-paw-really-great-cat-litter-odorstop-low-tracking-mixed-tofu-cat-litter-9-25-lb-bag", sizeLabel: "9.25 lb bag", weightG: 4196, priceCents: 2899 },
+      { sku: "tuft-and-paw-really-great-cat-litter-odorstop-low-tracking-mixed-tofu-cat-litter-9-25-lb-bag", sizeLabel: "9.25 lb bag", weightG: 4196, priceCents: 2899, stock: 35 },
     ],
     litter: {
       features: [],
@@ -1312,7 +1312,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/prettylitter-health-monitoring-calm-aloe-scented-non-clumping-crystal-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "prettylitter-health-monitoring-calm-aloe-scented-non-clumping-crystal-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 2699 },
+      { sku: "prettylitter-health-monitoring-calm-aloe-scented-non-clumping-crystal-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 2699, stock: 95 },
     ],
     litter: {
       scent: "Calm Aloe",
@@ -1331,7 +1331,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/fresh-step-ever-fresh-febreze-freshness-scented-multi-cat-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "fresh-step-ever-fresh-febreze-freshness-scented-multi-cat-clumping-clay-cat-litter-21-lb-box", sizeLabel: "21 lb box", weightG: 9525, priceCents: 1748 },
+      { sku: "fresh-step-ever-fresh-febreze-freshness-scented-multi-cat-clumping-clay-cat-litter-21-lb-box", sizeLabel: "21 lb box", weightG: 9525, priceCents: 1748, stock: 85 },
     ],
     litter: {
       scent: "Febreze freshness",
@@ -1350,7 +1350,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/tidy-cats-performance-plus-power-clump-unscented-multi-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "tidy-cats-performance-plus-power-clump-unscented-multi-clumping-cat-litter-22-lb-box", sizeLabel: "22 lb box", weightG: 9979, priceCents: 1699 },
+      { sku: "tidy-cats-performance-plus-power-clump-unscented-multi-clumping-cat-litter-22-lb-box", sizeLabel: "22 lb box", weightG: 9979, priceCents: 1699, stock: 94 },
     ],
     litter: {
       scent: "Unscented",
@@ -1369,7 +1369,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/naturally-fresh-quick-clumping-unscented-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "naturally-fresh-quick-clumping-unscented-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 3999 },
+      { sku: "naturally-fresh-quick-clumping-unscented-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 3999, stock: 99 },
     ],
     litter: {
       scent: "Unscented",
@@ -1388,7 +1388,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/chewy-made-multi-cat-tropical-breeze-scented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "chewy-made-multi-cat-tropical-breeze-scented-clumping-clay-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 1799 },
+      { sku: "chewy-made-multi-cat-tropical-breeze-scented-clumping-clay-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 1799, stock: 64 },
     ],
     litter: {
       scent: "Tropical Breeze",
@@ -1407,7 +1407,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/feline-pine-platinum-natural-pine-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "feline-pine-platinum-natural-pine-cat-litter-18-lb-bag", sizeLabel: "18 lb bag", weightG: 8165, priceCents: 1779 },
+      { sku: "feline-pine-platinum-natural-pine-cat-litter-18-lb-bag", sizeLabel: "18 lb bag", weightG: 8165, priceCents: 1779, stock: 81 },
     ],
     litter: {
       features: ["natural"],
@@ -1425,7 +1425,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/dr-elsey-s-classic-unscented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "dr-elsey-s-classic-unscented-clumping-clay-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 2499 },
+      { sku: "dr-elsey-s-classic-unscented-clumping-clay-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 2499, stock: 67 },
     ],
     litter: {
       scent: "Unscented",
@@ -1444,7 +1444,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/arm-and-hammer-litter-ultra-last-unscented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "arm-and-hammer-litter-ultra-last-unscented-clumping-clay-cat-litter-18-lb-box", sizeLabel: "18 lb box", weightG: 8165, priceCents: 1599 },
+      { sku: "arm-and-hammer-litter-ultra-last-unscented-clumping-clay-cat-litter-18-lb-box", sizeLabel: "18 lb box", weightG: 8165, priceCents: 1599, stock: 46 },
     ],
     litter: {
       scent: "Unscented",
@@ -1463,7 +1463,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/ever-clean-extreme-clump-fresh-scented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "ever-clean-extreme-clump-fresh-scented-clumping-clay-cat-litter-25-lb-box", sizeLabel: "25 lb box", weightG: 11340, priceCents: 2689 },
+      { sku: "ever-clean-extreme-clump-fresh-scented-clumping-clay-cat-litter-25-lb-box", sizeLabel: "25 lb box", weightG: 11340, priceCents: 2689, stock: 26 },
     ],
     litter: {
       scent: "Fresh scent",
@@ -1482,7 +1482,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/pidan-organic-tofu-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "pidan-organic-tofu-cat-litter-21-16-lb-bundle", sizeLabel: "21.16 lb bundle", weightG: 9598, priceCents: 5029 },
+      { sku: "pidan-organic-tofu-cat-litter-21-16-lb-bundle", sizeLabel: "21.16 lb bundle", weightG: 9598, priceCents: 5029, stock: 80 },
     ],
     litter: {
       features: [],
@@ -1500,7 +1500,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/catit-go-natural-pea-husk-vanilla-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "catit-go-natural-pea-husk-vanilla-clumping-cat-litter-12-3-lb-box", sizeLabel: "12.3 lb box", weightG: 5579, priceCents: 2499 },
+      { sku: "catit-go-natural-pea-husk-vanilla-clumping-cat-litter-12-3-lb-box", sizeLabel: "12.3 lb box", weightG: 5579, priceCents: 2499, stock: 54 },
     ],
     litter: {
       scent: "Vanilla",
@@ -1519,7 +1519,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/boxiecat-bot-self-cleaning-probiotic-clumping-clay-kitty-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "boxiecat-bot-self-cleaning-probiotic-clumping-clay-kitty-cat-litter-16-lb-bag", sizeLabel: "16 lb bag", weightG: 7257, priceCents: 3499 },
+      { sku: "boxiecat-bot-self-cleaning-probiotic-clumping-clay-kitty-cat-litter-16-lb-bag", sizeLabel: "16 lb bag", weightG: 7257, priceCents: 3499, stock: 94 },
     ],
     litter: {
       features: ["clumping"],
@@ -1537,7 +1537,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/michu-original-unscented-clumping-tofu-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "michu-original-unscented-clumping-tofu-cat-litter-11-lb-box", sizeLabel: "11 lb box", weightG: 4990, priceCents: 2098 },
+      { sku: "michu-original-unscented-clumping-tofu-cat-litter-11-lb-box", sizeLabel: "11 lb box", weightG: 4990, priceCents: 2098, stock: 75 },
     ],
     litter: {
       scent: "Unscented",
@@ -1556,7 +1556,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/okocat-multi-cat-premium-clumping-wood-unscented-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "okocat-multi-cat-premium-clumping-wood-unscented-cat-litter-26-lb-bag", sizeLabel: "26 lb bag", weightG: 11793, priceCents: 3699 },
+      { sku: "okocat-multi-cat-premium-clumping-wood-unscented-cat-litter-26-lb-bag", sizeLabel: "26 lb bag", weightG: 11793, priceCents: 3699, stock: 17 },
     ],
     litter: {
       scent: "Unscented",
@@ -1575,7 +1575,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/frisco-attractant-multi-cat-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "frisco-attractant-multi-cat-clumping-clay-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 1299 },
+      { sku: "frisco-attractant-multi-cat-clumping-clay-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 1299, stock: 96 },
     ],
     litter: {
       features: ["clumping"],
@@ -1593,7 +1593,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/catalyst-pet-unscented-formula-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "catalyst-pet-unscented-formula-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 2399 },
+      { sku: "catalyst-pet-unscented-formula-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 2399, stock: 43 },
     ],
     litter: {
       scent: "Unscented",
@@ -1612,7 +1612,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/cat-s-pride-pure-and-fresh-lightweight-fresh-scent-multi-cat-clumping-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "cat-s-pride-pure-and-fresh-lightweight-fresh-scent-multi-cat-clumping-litter-10-lb-jug", sizeLabel: "10 lb jug", weightG: 4536, priceCents: 1148 },
+      { sku: "cat-s-pride-pure-and-fresh-lightweight-fresh-scent-multi-cat-clumping-litter-10-lb-jug", sizeLabel: "10 lb jug", weightG: 4536, priceCents: 1148, stock: 15 },
     ],
     litter: {
       scent: "Fresh scent",
@@ -1631,7 +1631,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/ever-clean-super-premium-low-track-low-dust-fresh-scent-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "ever-clean-super-premium-low-track-low-dust-fresh-scent-clumping-cat-litter-22-5-lb-box", sizeLabel: "22.5 lb box", weightG: 10206, priceCents: 2689 },
+      { sku: "ever-clean-super-premium-low-track-low-dust-fresh-scent-clumping-cat-litter-22-5-lb-box", sizeLabel: "22.5 lb box", weightG: 10206, priceCents: 2689, stock: 33 },
     ],
     litter: {
       scent: "Fresh scent",
@@ -1650,7 +1650,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/pidan-3-in-1-blend-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "pidan-3-in-1-blend-cat-litter-11-46-lb-bucket", sizeLabel: "11.46 lb bucket", weightG: 5198, priceCents: 2549 },
+      { sku: "pidan-3-in-1-blend-cat-litter-11-46-lb-bucket", sizeLabel: "11.46 lb bucket", weightG: 5198, priceCents: 2549, stock: 6 },
     ],
     litter: {
       features: ["clumping"],
@@ -1668,7 +1668,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/catit-go-natural-multi-cat-vanilla-scented-pea-husk-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "catit-go-natural-multi-cat-vanilla-scented-pea-husk-clumping-cat-litter-14-1-lb-bag", sizeLabel: "14.1 lb bag", weightG: 6396, priceCents: 2311 },
+      { sku: "catit-go-natural-multi-cat-vanilla-scented-pea-husk-clumping-cat-litter-14-1-lb-bag", sizeLabel: "14.1 lb bag", weightG: 6396, priceCents: 2311, stock: 20 },
     ],
     litter: {
       scent: "Vanilla",
@@ -1687,7 +1687,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/tidy-cats-performance-plus-active-clean-scented-clumping-multi-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "tidy-cats-performance-plus-active-clean-scented-clumping-multi-cat-litter-22-lb-box", sizeLabel: "22 lb box", weightG: 9979, priceCents: 1699 },
+      { sku: "tidy-cats-performance-plus-active-clean-scented-clumping-multi-cat-litter-22-lb-box", sizeLabel: "22 lb box", weightG: 9979, priceCents: 1699, stock: 35 },
     ],
     litter: {
       scent: "Scented",
@@ -1706,7 +1706,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/boxiecat-extra-strength-odor-control-clumping-clay-cat-and-kitty-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "boxiecat-extra-strength-odor-control-clumping-clay-cat-and-kitty-litter-28-lb-bag", sizeLabel: "28 lb bag", weightG: 12701, priceCents: 3199 },
+      { sku: "boxiecat-extra-strength-odor-control-clumping-clay-cat-and-kitty-litter-28-lb-bag", sizeLabel: "28 lb bag", weightG: 12701, priceCents: 3199, stock: 81 },
     ],
     litter: {
       features: ["clumping"],
@@ -1724,7 +1724,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/tidy-cats-lightweight-4-in-1-odor-control-scented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "tidy-cats-lightweight-4-in-1-odor-control-scented-clumping-clay-cat-litter-17-lb-box", sizeLabel: "17 lb box", weightG: 7711, priceCents: 2698 },
+      { sku: "tidy-cats-lightweight-4-in-1-odor-control-scented-clumping-clay-cat-litter-17-lb-box", sizeLabel: "17 lb box", weightG: 7711, priceCents: 2698, stock: 74 },
     ],
     litter: {
       scent: "Scented",
@@ -1743,7 +1743,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/naturally-fresh-multi-cat-fresh-unscented-clumping-walnut-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "naturally-fresh-multi-cat-fresh-unscented-clumping-walnut-cat-litter-26-lb-bag", sizeLabel: "26 lb bag", weightG: 11793, priceCents: 3299 },
+      { sku: "naturally-fresh-multi-cat-fresh-unscented-clumping-walnut-cat-litter-26-lb-bag", sizeLabel: "26 lb bag", weightG: 11793, priceCents: 3299, stock: 34 },
     ],
     litter: {
       scent: "Unscented",
@@ -1762,7 +1762,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/petkinns-soysand-tofu-unscented-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "petkinns-soysand-tofu-unscented-clumping-cat-litter-10-lb-box", sizeLabel: "10 lb box", weightG: 4536, priceCents: 3000 },
+      { sku: "petkinns-soysand-tofu-unscented-clumping-cat-litter-10-lb-box", sizeLabel: "10 lb box", weightG: 4536, priceCents: 3000, stock: 51 },
     ],
     litter: {
       scent: "Unscented",
@@ -1781,7 +1781,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/tidy-max-instant-action-scented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "tidy-max-instant-action-scented-clumping-clay-cat-litter-38-lb-box", sizeLabel: "38 lb box", weightG: 17237, priceCents: 2998 },
+      { sku: "tidy-max-instant-action-scented-clumping-clay-cat-litter-38-lb-box", sizeLabel: "38 lb box", weightG: 17237, priceCents: 2998, stock: 69 },
     ],
     litter: {
       scent: "Scented",
@@ -1800,7 +1800,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/tuft-and-paw-low-tracking-flushable-tofu-cat-litter-lavender.webp",
     artKind: "sack",
     variants: [
-      { sku: "tuft-and-paw-low-tracking-flushable-tofu-cat-litter-lavender-9-25-lb-bag", sizeLabel: "9.25 lb bag", weightG: 4196, priceCents: 2899 },
+      { sku: "tuft-and-paw-low-tracking-flushable-tofu-cat-litter-lavender-9-25-lb-bag", sizeLabel: "9.25 lb bag", weightG: 4196, priceCents: 2899, stock: 88 },
     ],
     litter: {
       scent: "Lavender",
@@ -1821,7 +1821,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/cat-s-pride-flushable-lightweight-scented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "cat-s-pride-flushable-lightweight-scented-clumping-clay-cat-litter-10-lb-jug", sizeLabel: "10 lb jug", weightG: 4536, priceCents: 1349 },
+      { sku: "cat-s-pride-flushable-lightweight-scented-clumping-clay-cat-litter-10-lb-jug", sizeLabel: "10 lb jug", weightG: 4536, priceCents: 1349, stock: 48 },
     ],
     litter: {
       scent: "Scented",
@@ -1842,7 +1842,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/ever-clean-multi-cat-fresh-scented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "ever-clean-multi-cat-fresh-scented-clumping-clay-cat-litter-25-lb-box", sizeLabel: "25 lb box", weightG: 11340, priceCents: 2399 },
+      { sku: "ever-clean-multi-cat-fresh-scented-clumping-clay-cat-litter-25-lb-box", sizeLabel: "25 lb box", weightG: 11340, priceCents: 2399, stock: 80 },
     ],
     litter: {
       scent: "Fresh scent",
@@ -1861,7 +1861,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/pidan-cassava-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "pidan-cassava-cat-litter-5-29-lb-bag-4-count", sizeLabel: "5.29 lb bag, 4 count", weightG: 9600, packCount: 4, priceCents: 5099 },
+      { sku: "pidan-cassava-cat-litter-5-29-lb-bag-4-count", sizeLabel: "5.29 lb bag, 4 count", weightG: 9600, packCount: 4, priceCents: 5099, stock: 22 },
     ],
     litter: {
       features: [],
@@ -1879,7 +1879,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/catit-go-natural-pea-husk-lavender-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "catit-go-natural-pea-husk-lavender-clumping-cat-litter-12-3-lb-box", sizeLabel: "12.3 lb box", weightG: 5579, priceCents: 2699 },
+      { sku: "catit-go-natural-pea-husk-lavender-clumping-cat-litter-12-3-lb-box", sizeLabel: "12.3 lb box", weightG: 5579, priceCents: 2699, stock: 36 },
     ],
     litter: {
       scent: "Lavender",
@@ -1898,7 +1898,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/odour-beater-carbon-unscented-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "odour-beater-carbon-unscented-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 1999 },
+      { sku: "odour-beater-carbon-unscented-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 1999, stock: 53 },
     ],
     litter: {
       scent: "Unscented",
@@ -1917,7 +1917,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/boxiecat-pro-glo-probiotic-clumping-clay-cat-litter-with-uv-attractant.webp",
     artKind: "sack",
     variants: [
-      { sku: "boxiecat-pro-glo-probiotic-clumping-clay-cat-litter-with-uv-attractant-16-lb-bag", sizeLabel: "16 lb bag", weightG: 7257, priceCents: 3899 },
+      { sku: "boxiecat-pro-glo-probiotic-clumping-clay-cat-litter-with-uv-attractant-16-lb-bag", sizeLabel: "16 lb bag", weightG: 7257, priceCents: 3899, stock: 83 },
     ],
     litter: {
       features: ["clumping"],
@@ -1935,7 +1935,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/tidy-cats-lightweight-instant-action-and-odor-control-scented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "tidy-cats-lightweight-instant-action-and-odor-control-scented-clumping-clay-cat-litter-17-lb-box", sizeLabel: "17 lb box", weightG: 7711, priceCents: 2698 },
+      { sku: "tidy-cats-lightweight-instant-action-and-odor-control-scented-clumping-clay-cat-litter-17-lb-box", sizeLabel: "17 lb box", weightG: 7711, priceCents: 2698, stock: 90 },
     ],
     litter: {
       scent: "Scented",
@@ -1954,8 +1954,8 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/petkit-5-in-1-mixed-flushable-unscented-clumping-tofu-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "petkit-5-in-1-mixed-flushable-unscented-clumping-tofu-cat-litter-7-89-lb-bag-case-of-2", sizeLabel: "7.89 lb bag, case of 2", weightG: 7158, packCount: 2, priceCents: 2999 },
-      { sku: "petkit-5-in-1-mixed-flushable-unscented-clumping-tofu-cat-litter-7-89-lb-bag-case-of-3", sizeLabel: "7.89 lb bag, case of 3", weightG: 10737, packCount: 3, priceCents: 3851 },
+      { sku: "petkit-5-in-1-mixed-flushable-unscented-clumping-tofu-cat-litter-7-89-lb-bag-case-of-2", sizeLabel: "7.89 lb bag, case of 2", weightG: 7158, packCount: 2, priceCents: 2999, stock: 43 },
+      { sku: "petkit-5-in-1-mixed-flushable-unscented-clumping-tofu-cat-litter-7-89-lb-bag-case-of-3", sizeLabel: "7.89 lb bag, case of 3", weightG: 10737, packCount: 3, priceCents: 3851, stock: 8 },
     ],
     litter: {
       scent: "Unscented",
@@ -1976,7 +1976,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/arm-and-hammer-litter-plant-power-unscented-lightweight-clumping-wheat-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "arm-and-hammer-litter-plant-power-unscented-lightweight-clumping-wheat-cat-litter-15-lb-bag", sizeLabel: "15 lb bag", weightG: 6804, priceCents: 2799 },
+      { sku: "arm-and-hammer-litter-plant-power-unscented-lightweight-clumping-wheat-cat-litter-15-lb-bag", sizeLabel: "15 lb bag", weightG: 6804, priceCents: 2799, stock: 77 },
     ],
     litter: {
       scent: "Unscented",
@@ -1995,7 +1995,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/weruva-classic-fresh-scented-clumping-wood-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "weruva-classic-fresh-scented-clumping-wood-cat-litter-11-7-lb-bag", sizeLabel: "11.7 lb bag", weightG: 5307, priceCents: 3799 },
+      { sku: "weruva-classic-fresh-scented-clumping-wood-cat-litter-11-7-lb-bag", sizeLabel: "11.7 lb bag", weightG: 5307, priceCents: 3799, stock: 72 },
     ],
     litter: {
       scent: "Fresh scent",
@@ -2014,7 +2014,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/cat-s-pride-max-power-ultraclean-low-tracking-multi-cat-clumping-litter-scented.webp",
     artKind: "sack",
     variants: [
-      { sku: "cat-s-pride-max-power-ultraclean-low-tracking-multi-cat-clumping-litter-scented-15-lb-jug", sizeLabel: "15 lb jug", weightG: 6804, priceCents: 1679 },
+      { sku: "cat-s-pride-max-power-ultraclean-low-tracking-multi-cat-clumping-litter-scented-15-lb-jug", sizeLabel: "15 lb jug", weightG: 6804, priceCents: 1679, stock: 39 },
     ],
     litter: {
       scent: "Scented",
@@ -2033,7 +2033,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/chewy-made-all-natural-lightly-scented-clumping-grass-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "chewy-made-all-natural-lightly-scented-clumping-grass-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 2699 },
+      { sku: "chewy-made-all-natural-lightly-scented-clumping-grass-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 2699, stock: 44 },
     ],
     litter: {
       scent: "Light scent",
@@ -2052,7 +2052,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/smartcat-all-natural-lightweight-corn-and-wheat-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "smartcat-all-natural-lightweight-corn-and-wheat-clumping-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 2999 },
+      { sku: "smartcat-all-natural-lightweight-corn-and-wheat-clumping-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 2999, stock: 25 },
     ],
     litter: {
       features: ["clumping", "lightweight", "natural"],
@@ -2070,7 +2070,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/frisco-tofu-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "frisco-tofu-clumping-cat-litter-7-lb-bag", sizeLabel: "7 lb bag", weightG: 3175, priceCents: 1599 },
+      { sku: "frisco-tofu-clumping-cat-litter-7-lb-bag", sizeLabel: "7 lb bag", weightG: 3175, priceCents: 1599, stock: 71 },
     ],
     litter: {
       features: ["clumping"],
@@ -2088,7 +2088,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/fresh-news-non-clumping-scented-paper-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "fresh-news-non-clumping-scented-paper-cat-litter-25-lb-bag", sizeLabel: "25 lb bag", weightG: 11340, priceCents: 2198 },
+      { sku: "fresh-news-non-clumping-scented-paper-cat-litter-25-lb-bag", sizeLabel: "25 lb bag", weightG: 11340, priceCents: 2198, stock: 96 },
     ],
     litter: {
       scent: "Scented",
@@ -2107,7 +2107,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/dr-elsey-s-crystal-attract-crystal-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "dr-elsey-s-crystal-attract-crystal-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 2049 },
+      { sku: "dr-elsey-s-crystal-attract-crystal-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 2049, stock: 92 },
     ],
     litter: {
       features: ["crystal"],
@@ -2125,7 +2125,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/catalyst-pet-pine-pellet-unscented-non-clumping-wood-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "catalyst-pet-pine-pellet-unscented-non-clumping-wood-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 2099 },
+      { sku: "catalyst-pet-pine-pellet-unscented-non-clumping-wood-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 2099, stock: 52 },
     ],
     litter: {
       scent: "Unscented",
@@ -2144,7 +2144,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/boxiecat-air-extra-strength-lightweight-clumping-cat-and-kitty-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "boxiecat-air-extra-strength-lightweight-clumping-cat-and-kitty-litter-11-5-lb-bag", sizeLabel: "11.5 lb bag", weightG: 5216, priceCents: 2353 },
+      { sku: "boxiecat-air-extra-strength-lightweight-clumping-cat-and-kitty-litter-11-5-lb-bag", sizeLabel: "11.5 lb bag", weightG: 5216, priceCents: 2353, stock: 42 },
     ],
     litter: {
       features: ["clumping", "lightweight"],
@@ -2162,7 +2162,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/premium-choice-carefree-fresh-scented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "premium-choice-carefree-fresh-scented-clumping-clay-cat-litter-25-lb-bag", sizeLabel: "25 lb bag", weightG: 11340, priceCents: 1509 },
+      { sku: "premium-choice-carefree-fresh-scented-clumping-clay-cat-litter-25-lb-bag", sizeLabel: "25 lb bag", weightG: 11340, priceCents: 1509, stock: 42 },
     ],
     litter: {
       scent: "Fresh scent",
@@ -2181,7 +2181,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/catit-go-natural-pea-husk-unscented-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "catit-go-natural-pea-husk-unscented-clumping-cat-litter-1-pack", sizeLabel: "1 pack", priceCents: 2468 },
+      { sku: "catit-go-natural-pea-husk-unscented-clumping-cat-litter-1-pack", sizeLabel: "1 pack", priceCents: 2468, stock: 58 },
     ],
     litter: {
       scent: "Unscented",
@@ -2200,7 +2200,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/odour-beater-lemongrass-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "odour-beater-lemongrass-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 1999 },
+      { sku: "odour-beater-lemongrass-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 1999, stock: 60 },
     ],
     litter: {
       scent: "Lemongrass",
@@ -2219,7 +2219,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/chewy-made-odor-defense-lavender-scented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "chewy-made-odor-defense-lavender-scented-clumping-clay-cat-litter-35-lb-bag", sizeLabel: "35 lb bag", weightG: 15876, priceCents: 1849 },
+      { sku: "chewy-made-odor-defense-lavender-scented-clumping-clay-cat-litter-35-lb-bag", sizeLabel: "35 lb bag", weightG: 15876, priceCents: 1849, stock: 41 },
     ],
     litter: {
       scent: "Lavender",
@@ -2238,7 +2238,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/catspot-litter-rice-based-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "catspot-litter-rice-based-clumping-cat-litter-10-lb-bag", sizeLabel: "10 lb bag", weightG: 4536, priceCents: 1284 },
+      { sku: "catspot-litter-rice-based-clumping-cat-litter-10-lb-bag", sizeLabel: "10 lb bag", weightG: 4536, priceCents: 1284, stock: 7 },
     ],
     litter: {
       features: ["clumping"],
@@ -2256,8 +2256,8 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/ultra-premium-clumping-micro-crystals-unscented-silica-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "ultra-premium-clumping-micro-crystals-unscented-silica-cat-litter-5-lb-bag", sizeLabel: "5 lb bag", weightG: 2268, priceCents: 1689 },
-      { sku: "ultra-premium-clumping-micro-crystals-unscented-silica-cat-litter-5-lb-bag-3-count", sizeLabel: "5 lb bag, 3 count", weightG: 6804, packCount: 3, priceCents: 3999 },
+      { sku: "ultra-premium-clumping-micro-crystals-unscented-silica-cat-litter-5-lb-bag", sizeLabel: "5 lb bag", weightG: 2268, priceCents: 1689, stock: 20 },
+      { sku: "ultra-premium-clumping-micro-crystals-unscented-silica-cat-litter-5-lb-bag-3-count", sizeLabel: "5 lb bag, 3 count", weightG: 6804, packCount: 3, priceCents: 3999, stock: 96 },
     ],
     litter: {
       scent: "Unscented",
@@ -2276,7 +2276,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/pidan-tofu-with-occult-blood-test-particles-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "pidan-tofu-with-occult-blood-test-particles-cat-litter-21-16-lb-bundle", sizeLabel: "21.16 lb bundle", weightG: 9598, priceCents: 5099 },
+      { sku: "pidan-tofu-with-occult-blood-test-particles-cat-litter-21-16-lb-bundle", sizeLabel: "21.16 lb bundle", weightG: 9598, priceCents: 5099, stock: 40 },
     ],
     litter: {
       features: [],
@@ -2294,7 +2294,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/michu-premium-pro-gen-2-value-box-unscented-clumping-mixed-tofu-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "michu-premium-pro-gen-2-value-box-unscented-clumping-mixed-tofu-cat-litter-11-lb-box", sizeLabel: "11 lb box", weightG: 4990, priceCents: 2423 },
+      { sku: "michu-premium-pro-gen-2-value-box-unscented-clumping-mixed-tofu-cat-litter-11-lb-box", sizeLabel: "11 lb box", weightG: 4990, priceCents: 2423, stock: 64 },
     ],
     litter: {
       scent: "Unscented",
@@ -2313,7 +2313,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/happy-and-polly-natural-tofu-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "happy-and-polly-natural-tofu-clumping-cat-litter-20-lb-bucket", sizeLabel: "20 lb bucket", weightG: 9072, priceCents: 5100 },
+      { sku: "happy-and-polly-natural-tofu-clumping-cat-litter-20-lb-bucket", sizeLabel: "20 lb bucket", weightG: 9072, priceCents: 5100, stock: 74 },
     ],
     litter: {
       features: ["clumping", "natural"],
@@ -2331,7 +2331,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/arm-and-hammer-litter-platinum-clump-and-seal-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "arm-and-hammer-litter-platinum-clump-and-seal-cat-litter-37-lb-box", sizeLabel: "37 lb box", weightG: 16783, priceCents: 3499 },
+      { sku: "arm-and-hammer-litter-platinum-clump-and-seal-cat-litter-37-lb-box", sizeLabel: "37 lb box", weightG: 16783, priceCents: 3499, stock: 81 },
     ],
     litter: {
       features: [],
@@ -2349,7 +2349,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/smartcat-lightweight-unscented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "smartcat-lightweight-unscented-clumping-clay-cat-litter-10-lb-jug", sizeLabel: "10 lb jug", weightG: 4536, priceCents: 1299 },
+      { sku: "smartcat-lightweight-unscented-clumping-clay-cat-litter-10-lb-jug", sizeLabel: "10 lb jug", weightG: 4536, priceCents: 1299, stock: 88 },
     ],
     litter: {
       scent: "Unscented",
@@ -2368,7 +2368,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/ultra-premium-non-clumping-micro-crystals-unscented-silica-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "ultra-premium-non-clumping-micro-crystals-unscented-silica-cat-litter-5-lb-bag", sizeLabel: "5 lb Bag", weightG: 2268, priceCents: 1699 },
+      { sku: "ultra-premium-non-clumping-micro-crystals-unscented-silica-cat-litter-5-lb-bag", sizeLabel: "5 lb Bag", weightG: 2268, priceCents: 1699, stock: 78 },
     ],
     litter: {
       scent: "Unscented",
@@ -2387,7 +2387,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/purrify-health-monitoring-unscented-color-changing-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "purrify-health-monitoring-unscented-color-changing-clumping-cat-litter-10-lb-bag", sizeLabel: "10 lb bag", weightG: 4536, priceCents: 2994 },
+      { sku: "purrify-health-monitoring-unscented-color-changing-clumping-cat-litter-10-lb-bag", sizeLabel: "10 lb bag", weightG: 4536, priceCents: 2994, stock: 34 },
     ],
     litter: {
       scent: "Unscented",
@@ -2406,7 +2406,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/small-pet-select-recycled-pelleted-paper-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "small-pet-select-recycled-pelleted-paper-cat-litter-20-lb-box", sizeLabel: "20 lb box", weightG: 9072, priceCents: 3499 },
+      { sku: "small-pet-select-recycled-pelleted-paper-cat-litter-20-lb-box", sizeLabel: "20 lb box", weightG: 9072, priceCents: 3499, stock: 34 },
     ],
     litter: {
       features: [],
@@ -2424,7 +2424,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/calitti-crystals-unscented-non-clumping-silica-gel-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "calitti-crystals-unscented-non-clumping-silica-gel-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 1631 },
+      { sku: "calitti-crystals-unscented-non-clumping-silica-gel-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 1631, stock: 15 },
     ],
     litter: {
       scent: "Unscented",
@@ -2443,7 +2443,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/lady-n-classic-pellet-yosemite-scented-clumping-tofu-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "lady-n-classic-pellet-yosemite-scented-clumping-tofu-cat-litter-9-lb-bag", sizeLabel: "9 lb bag", weightG: 4082, priceCents: 2169 },
+      { sku: "lady-n-classic-pellet-yosemite-scented-clumping-tofu-cat-litter-9-lb-bag", sizeLabel: "9 lb bag", weightG: 4082, priceCents: 2169, stock: 80 },
     ],
     litter: {
       scent: "Yosemite",
@@ -2462,7 +2462,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/allforpaws-5-in-1-unscented-clumping-tofu-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "allforpaws-5-in-1-unscented-clumping-tofu-cat-litter-2-8-kg-bag-case-of-4", sizeLabel: "2.8 kg bag, case of 4", weightG: 11200, packCount: 4, priceCents: 3699 },
+      { sku: "allforpaws-5-in-1-unscented-clumping-tofu-cat-litter-2-8-kg-bag-case-of-4", sizeLabel: "2.8 kg bag, case of 4", weightG: 11200, packCount: 4, priceCents: 3699, stock: 79 },
     ],
     litter: {
       scent: "Unscented",
@@ -2481,7 +2481,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/boxiecat-air-gently-scented-lightweight-clumping-cat-and-kitty-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "boxiecat-air-gently-scented-lightweight-clumping-cat-and-kitty-litter-16-5-lb-bag", sizeLabel: "16.5 lb bag", weightG: 7484, priceCents: 3899 },
+      { sku: "boxiecat-air-gently-scented-lightweight-clumping-cat-and-kitty-litter-16-5-lb-bag", sizeLabel: "16.5 lb bag", weightG: 7484, priceCents: 3899, stock: 89 },
     ],
     litter: {
       scent: "Light scent",
@@ -2500,7 +2500,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/hempalta-unscented-non-clumping-hemp-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "hempalta-unscented-non-clumping-hemp-cat-litter-2-2-lb-bag", sizeLabel: "2.2 lb bag", weightG: 998, priceCents: 1598 },
+      { sku: "hempalta-unscented-non-clumping-hemp-cat-litter-2-2-lb-bag", sizeLabel: "2.2 lb bag", weightG: 998, priceCents: 1598, stock: 25 },
     ],
     litter: {
       scent: "Unscented",
@@ -2519,8 +2519,8 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/petsafe-scoopfree-premium-natural-non-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "petsafe-scoopfree-premium-natural-non-clumping-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 1596 },
-      { sku: "petsafe-scoopfree-premium-natural-non-clumping-cat-litter-4-2-lb-bag-2-count", sizeLabel: "4.2 lb bag, 2 count", weightG: 3810, packCount: 2, priceCents: 2095 },
+      { sku: "petsafe-scoopfree-premium-natural-non-clumping-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 1596, stock: 47 },
+      { sku: "petsafe-scoopfree-premium-natural-non-clumping-cat-litter-4-2-lb-bag-2-count", sizeLabel: "4.2 lb bag, 2 count", weightG: 3810, packCount: 2, priceCents: 2095, stock: 85 },
     ],
     litter: {
       features: ["natural"],
@@ -2538,7 +2538,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/pidan-clumping-cornstarch-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "pidan-clumping-cornstarch-cat-litter-5-18-lb-bag", sizeLabel: "5.18 lb bag", weightG: 2350, priceCents: 1317 },
+      { sku: "pidan-clumping-cornstarch-cat-litter-5-18-lb-bag", sizeLabel: "5.18 lb bag", weightG: 2350, priceCents: 1317, stock: 15 },
     ],
     litter: {
       features: ["clumping"],
@@ -2556,7 +2556,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/michu-wonder-litter-lemon-scented-clumping-plant-base-tapioca-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "michu-wonder-litter-lemon-scented-clumping-plant-base-tapioca-cat-litter-5-5-lb-bag", sizeLabel: "5.5 lb bag", weightG: 2495, priceCents: 1779 },
+      { sku: "michu-wonder-litter-lemon-scented-clumping-plant-base-tapioca-cat-litter-5-5-lb-bag", sizeLabel: "5.5 lb bag", weightG: 2495, priceCents: 1779, stock: 75 },
     ],
     litter: {
       scent: "Lemon",
@@ -2575,8 +2575,8 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/dofu-cat-tofu-spa-apple-scented-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "dofu-cat-tofu-spa-apple-scented-clumping-cat-litter-11-lb-box", sizeLabel: "11 lb box", weightG: 4990, priceCents: 3149 },
-      { sku: "dofu-cat-tofu-spa-apple-scented-clumping-cat-litter-13-2-lb-bag", sizeLabel: "13.2 lb bag", weightG: 5987, priceCents: 3469 },
+      { sku: "dofu-cat-tofu-spa-apple-scented-clumping-cat-litter-11-lb-box", sizeLabel: "11 lb box", weightG: 4990, priceCents: 3149, stock: 80 },
+      { sku: "dofu-cat-tofu-spa-apple-scented-clumping-cat-litter-13-2-lb-bag", sizeLabel: "13.2 lb bag", weightG: 5987, priceCents: 3469, stock: 49 },
     ],
     litter: {
       scent: "Apple",
@@ -2595,7 +2595,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/litter-pearls-micro-fresh-scented-non-clumping-crystal-cat-litter-with-odorbond.webp",
     artKind: "sack",
     variants: [
-      { sku: "litter-pearls-micro-fresh-scented-non-clumping-crystal-cat-litter-with-odorbond-7-lb-bag", sizeLabel: "7 lb bag", weightG: 3175, priceCents: 2499 },
+      { sku: "litter-pearls-micro-fresh-scented-non-clumping-crystal-cat-litter-with-odorbond-7-lb-bag", sizeLabel: "7 lb bag", weightG: 3175, priceCents: 2499, stock: 27 },
     ],
     litter: {
       scent: "Fresh scent",
@@ -2614,7 +2614,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/allforpaws-purr-blend-super-odor-lock-unscented-clumping-tofu-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "allforpaws-purr-blend-super-odor-lock-unscented-clumping-tofu-cat-litter-2-25-kg-box-case-of-2", sizeLabel: "2.25 kg box, case of 2", weightG: 4500, packCount: 2, priceCents: 1999 },
+      { sku: "allforpaws-purr-blend-super-odor-lock-unscented-clumping-tofu-cat-litter-2-25-kg-box-case-of-2", sizeLabel: "2.25 kg box, case of 2", weightG: 4500, packCount: 2, priceCents: 1999, stock: 18 },
     ],
     litter: {
       scent: "Unscented",
@@ -2633,7 +2633,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/boxiecat-glo-natural-stress-relief-non-clumping-crystal-cat-litter-with-uv-attractant.webp",
     artKind: "sack",
     variants: [
-      { sku: "boxiecat-glo-natural-stress-relief-non-clumping-crystal-cat-litter-with-uv-attractant-6-lb-bag", sizeLabel: "6 lb bag", weightG: 2722, priceCents: 2399 },
+      { sku: "boxiecat-glo-natural-stress-relief-non-clumping-crystal-cat-litter-with-uv-attractant-6-lb-bag", sizeLabel: "6 lb bag", weightG: 2722, priceCents: 2399, stock: 55 },
     ],
     litter: {
       features: ["crystal", "natural"],
@@ -2651,7 +2651,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/catit-go-natural-scented-bamboo-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "catit-go-natural-scented-bamboo-clumping-cat-litter-7-9-lb-bag", sizeLabel: "7.9 lb bag", weightG: 3583, priceCents: 3499 },
+      { sku: "catit-go-natural-scented-bamboo-clumping-cat-litter-7-9-lb-bag", sizeLabel: "7.9 lb bag", weightG: 3583, priceCents: 3499, stock: 46 },
     ],
     litter: {
       scent: "Scented",
@@ -2670,7 +2670,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/dofu-cat-coffee-scented-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "dofu-cat-coffee-scented-clumping-cat-litter-13-lb-bag", sizeLabel: "13 lb bag", weightG: 5897, priceCents: 3469 },
+      { sku: "dofu-cat-coffee-scented-clumping-cat-litter-13-lb-bag", sizeLabel: "13 lb bag", weightG: 5897, priceCents: 3469, stock: 13 },
     ],
     litter: {
       scent: "Coffee",
@@ -2689,7 +2689,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/duke-n-boots-eco-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "duke-n-boots-eco-cat-litter-3-5-lb-bag", sizeLabel: "3.5 lb bag", weightG: 1588, priceCents: 961 },
+      { sku: "duke-n-boots-eco-cat-litter-3-5-lb-bag", sizeLabel: "3.5 lb bag", weightG: 1588, priceCents: 961, stock: 41 },
     ],
     litter: {
       features: [],
@@ -2707,7 +2707,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/clear-choice-silica-crystals-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "clear-choice-silica-crystals-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 2499 },
+      { sku: "clear-choice-silica-crystals-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 2499, stock: 96 },
     ],
     litter: {
       features: ["crystal"],
@@ -2725,7 +2725,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/michu-coffee-scented-clumping-tofu-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "michu-coffee-scented-clumping-tofu-cat-litter-5-5-lb-bag", sizeLabel: "5.5 lb bag", weightG: 2495, priceCents: 1501 },
+      { sku: "michu-coffee-scented-clumping-tofu-cat-litter-5-5-lb-bag", sizeLabel: "5.5 lb bag", weightG: 2495, priceCents: 1501, stock: 41 },
     ],
     litter: {
       scent: "Coffee",
@@ -2744,7 +2744,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/neakasa-s-m1-open-top-litter-box-clumping-mineral-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "neakasa-s-m1-open-top-litter-box-clumping-mineral-cat-litter-17-6-lb-bag", sizeLabel: "17.6 lb bag", weightG: 7983, priceCents: 3499 },
+      { sku: "neakasa-s-m1-open-top-litter-box-clumping-mineral-cat-litter-17-6-lb-bag", sizeLabel: "17.6 lb bag", weightG: 7983, priceCents: 3499, stock: 44 },
     ],
     litter: {
       features: ["clumping"],
@@ -2762,7 +2762,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/kitty-city-tofu-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "kitty-city-tofu-clumping-cat-litter-6-lb-bag", sizeLabel: "6 lb bag", weightG: 2722, priceCents: 1926 },
+      { sku: "kitty-city-tofu-clumping-cat-litter-6-lb-bag", sizeLabel: "6 lb bag", weightG: 2722, priceCents: 1926, stock: 83 },
     ],
     litter: {
       features: ["clumping"],
@@ -2780,7 +2780,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/casual-home-natural-pine-pellet-unscented-non-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "casual-home-natural-pine-pellet-unscented-non-clumping-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 1899 },
+      { sku: "casual-home-natural-pine-pellet-unscented-non-clumping-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 1899, stock: 55 },
     ],
     litter: {
       scent: "Unscented",
@@ -2799,7 +2799,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/petsnowy-premium-clumping-clay-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "petsnowy-premium-clumping-clay-litter-12-lb-jug-2-count", sizeLabel: "12 lb jug, 2 count", weightG: 10886, packCount: 2, priceCents: 5999 },
+      { sku: "petsnowy-premium-clumping-clay-litter-12-lb-jug-2-count", sizeLabel: "12 lb jug, 2 count", weightG: 10886, packCount: 2, priceCents: 5999, stock: 80 },
     ],
     litter: {
       features: ["clumping"],
@@ -2817,8 +2817,8 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/petkit-natural-tofu-and-cassava-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "petkit-natural-tofu-and-cassava-clumping-cat-litter-5-2-lb-bag", sizeLabel: "5.2 lb bag", weightG: 2359, priceCents: 1599 },
-      { sku: "petkit-natural-tofu-and-cassava-clumping-cat-litter-5-2-lb-bag-4-count", sizeLabel: "5.2 lb bag, 4 count", weightG: 9436, packCount: 4, priceCents: 4999 },
+      { sku: "petkit-natural-tofu-and-cassava-clumping-cat-litter-5-2-lb-bag", sizeLabel: "5.2 lb bag", weightG: 2359, priceCents: 1599, stock: 6 },
+      { sku: "petkit-natural-tofu-and-cassava-clumping-cat-litter-5-2-lb-bag-4-count", sizeLabel: "5.2 lb bag, 4 count", weightG: 9436, packCount: 4, priceCents: 4999, stock: 55 },
     ],
     litter: {
       features: ["clumping", "natural"],
@@ -2836,7 +2836,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/dofu-cat-tofu-scented-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "dofu-cat-tofu-scented-clumping-cat-litter-19-lb-bag", sizeLabel: "19 lb bag", weightG: 8618, priceCents: 4939 },
+      { sku: "dofu-cat-tofu-scented-clumping-cat-litter-19-lb-bag", sizeLabel: "19 lb bag", weightG: 8618, priceCents: 4939, stock: 70 },
     ],
     litter: {
       scent: "Unscented",
@@ -2855,7 +2855,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/michu-mixed-tofu-heavy-duty-flushable-kitty-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "michu-mixed-tofu-heavy-duty-flushable-kitty-litter-5-5-lb-bag", sizeLabel: "5.5 lb bag", weightG: 2495, priceCents: 1699 },
+      { sku: "michu-mixed-tofu-heavy-duty-flushable-kitty-litter-5-5-lb-bag", sizeLabel: "5.5 lb bag", weightG: 2495, priceCents: 1699, stock: 99 },
     ],
     litter: {
       features: [],
@@ -2875,7 +2875,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/michu-kitten-and-small-animal-litter-unscented-natural-clumping-tofu-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "michu-kitten-and-small-animal-litter-unscented-natural-clumping-tofu-cat-litter-5-5-lb-bag", sizeLabel: "5.5 lb bag", weightG: 2495, priceCents: 1439 },
+      { sku: "michu-kitten-and-small-animal-litter-unscented-natural-clumping-tofu-cat-litter-5-5-lb-bag", sizeLabel: "5.5 lb bag", weightG: 2495, priceCents: 1439, stock: 74 },
     ],
     litter: {
       scent: "Unscented",
@@ -2894,7 +2894,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/magicoco-non-clumping-coconut-pellet-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "magicoco-non-clumping-coconut-pellet-cat-litter-5-lb-bag", sizeLabel: "5 lb bag", weightG: 2268, priceCents: 1799 },
+      { sku: "magicoco-non-clumping-coconut-pellet-cat-litter-5-lb-bag", sizeLabel: "5 lb bag", weightG: 2268, priceCents: 1799, stock: 81 },
     ],
     litter: {
       features: [],
@@ -2912,7 +2912,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/dofu-cat-unscented-coffee-and-bean-clumping-tofu-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "dofu-cat-unscented-coffee-and-bean-clumping-tofu-cat-litter-5-5-lb-bag", sizeLabel: "5.5 lb bag", weightG: 2495, priceCents: 1709 },
+      { sku: "dofu-cat-unscented-coffee-and-bean-clumping-tofu-cat-litter-5-5-lb-bag", sizeLabel: "5.5 lb bag", weightG: 2495, priceCents: 1709, stock: 88 },
     ],
     litter: {
       scent: "Unscented",
@@ -2931,7 +2931,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/opet-mixed-tofu-original-fresh-dust-free-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "opet-mixed-tofu-original-fresh-dust-free-cat-litter-13-x-13-x-6-5-in", sizeLabel: "13 x 13 x 6.5-in", priceCents: 3995 },
+      { sku: "opet-mixed-tofu-original-fresh-dust-free-cat-litter-13-x-13-x-6-5-in", sizeLabel: "13 x 13 x 6.5-in", priceCents: 3995, stock: 95 },
     ],
     litter: {
       features: [],
@@ -2949,7 +2949,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/kitty-city-ph-crystals-unscented-silica-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "kitty-city-ph-crystals-unscented-silica-cat-litter-6-lb-bag", sizeLabel: "6 lb bag", weightG: 2722, priceCents: 2199 },
+      { sku: "kitty-city-ph-crystals-unscented-silica-cat-litter-6-lb-bag", sizeLabel: "6 lb bag", weightG: 2722, priceCents: 2199, stock: 100 },
     ],
     litter: {
       scent: "Unscented",
@@ -2968,7 +2968,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/kitty-city-ph-tofu-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "kitty-city-ph-tofu-clumping-cat-litter-6-lb-bag", sizeLabel: "6 lb bag", weightG: 2722, priceCents: 1799 },
+      { sku: "kitty-city-ph-tofu-clumping-cat-litter-6-lb-bag", sizeLabel: "6 lb bag", weightG: 2722, priceCents: 1799, stock: 96 },
     ],
     litter: {
       features: ["clumping"],
@@ -2986,7 +2986,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/vetbasis-herbal-lavender-scented-clumping-corn-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "vetbasis-herbal-lavender-scented-clumping-corn-cat-litter-15-lb-bag", sizeLabel: "15 lb bag", weightG: 6804, priceCents: 2999 },
+      { sku: "vetbasis-herbal-lavender-scented-clumping-corn-cat-litter-15-lb-bag", sizeLabel: "15 lb bag", weightG: 6804, priceCents: 2999, stock: 10 },
     ],
     litter: {
       scent: "Lavender",
@@ -3005,7 +3005,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/dr-elsey-s-kitten-attract-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "dr-elsey-s-kitten-attract-clumping-clay-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 1699 },
+      { sku: "dr-elsey-s-kitten-attract-clumping-clay-cat-litter-20-lb-bag", sizeLabel: "20 lb bag", weightG: 9072, priceCents: 1699, stock: 30 },
     ],
     litter: {
       features: ["clumping"],
@@ -3023,7 +3023,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/litter-pearls-tracksless-unscented-non-clumping-crystal-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "litter-pearls-tracksless-unscented-non-clumping-crystal-cat-litter-20-lb-box", sizeLabel: "20 lb box", weightG: 9072, priceCents: 5599 },
+      { sku: "litter-pearls-tracksless-unscented-non-clumping-crystal-cat-litter-20-lb-box", sizeLabel: "20 lb box", weightG: 9072, priceCents: 5599, stock: 37 },
     ],
     litter: {
       scent: "Unscented",
@@ -3042,7 +3042,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/swheat-scoop-triple-action-natural-wheat-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "swheat-scoop-triple-action-natural-wheat-cat-litter-28-lb-bag", sizeLabel: "28 lb bag", weightG: 12701, priceCents: 3598 },
+      { sku: "swheat-scoop-triple-action-natural-wheat-cat-litter-28-lb-bag", sizeLabel: "28 lb bag", weightG: 12701, priceCents: 3598, stock: 54 },
     ],
     litter: {
       features: ["natural"],
@@ -3060,7 +3060,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/okocat-dust-free-unscented-non-clumping-paper-pellet-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "okocat-dust-free-unscented-non-clumping-paper-pellet-cat-litter-11-7-lb-bag", sizeLabel: "11.7 lb bag", weightG: 5307, priceCents: 2399 },
+      { sku: "okocat-dust-free-unscented-non-clumping-paper-pellet-cat-litter-11-7-lb-bag", sizeLabel: "11.7 lb bag", weightG: 5307, priceCents: 2399, stock: 82 },
     ],
     litter: {
       scent: "Unscented",
@@ -3079,7 +3079,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/cat-s-pride-clumping-micro-crystals-premium-unscented-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "cat-s-pride-clumping-micro-crystals-premium-unscented-cat-litter-5-lb-bag", sizeLabel: "5 lb bag", weightG: 2268, priceCents: 1699 },
+      { sku: "cat-s-pride-clumping-micro-crystals-premium-unscented-cat-litter-5-lb-bag", sizeLabel: "5 lb bag", weightG: 2268, priceCents: 1699, stock: 70 },
     ],
     litter: {
       scent: "Unscented",
@@ -3098,7 +3098,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/premium-choice-carefree-extra-strength-unscented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "premium-choice-carefree-extra-strength-unscented-clumping-clay-cat-litter-50-lb-bag", sizeLabel: "50 lb bag", weightG: 22680, priceCents: 2571 },
+      { sku: "premium-choice-carefree-extra-strength-unscented-clumping-clay-cat-litter-50-lb-bag", sizeLabel: "50 lb bag", weightG: 22680, priceCents: 2571, stock: 86 },
     ],
     litter: {
       scent: "Unscented",
@@ -3117,7 +3117,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/dr-pol-litter-pine-pellet-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "dr-pol-litter-pine-pellet-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 2095 },
+      { sku: "dr-pol-litter-pine-pellet-cat-litter-40-lb-bag", sizeLabel: "40 lb bag", weightG: 18144, priceCents: 2095, stock: 94 },
     ],
     litter: {
       features: [],
@@ -3135,7 +3135,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/cat-s-pride-baking-soda-lightweight-scented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "cat-s-pride-baking-soda-lightweight-scented-clumping-clay-cat-litter-10-lb-jug", sizeLabel: "10 lb jug", weightG: 4536, priceCents: 1299 },
+      { sku: "cat-s-pride-baking-soda-lightweight-scented-clumping-clay-cat-litter-10-lb-jug", sizeLabel: "10 lb jug", weightG: 4536, priceCents: 1299, stock: 38 },
     ],
     litter: {
       scent: "Scented",
@@ -3154,7 +3154,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/litter-genie-light-unscented-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "litter-genie-light-unscented-clumping-clay-cat-litter-22-lb-bag", sizeLabel: "22 lb bag", weightG: 9979, priceCents: 1299 },
+      { sku: "litter-genie-light-unscented-clumping-clay-cat-litter-22-lb-bag", sizeLabel: "22 lb bag", weightG: 9979, priceCents: 1299, stock: 80 },
     ],
     litter: {
       scent: "Unscented",
@@ -3173,7 +3173,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/cat-s-pride-micro-crystals-unscented-odor-control-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "cat-s-pride-micro-crystals-unscented-odor-control-cat-litter-6-5-lb-bag", sizeLabel: "6.5 lb bag", weightG: 2948, priceCents: 1742 },
+      { sku: "cat-s-pride-micro-crystals-unscented-odor-control-cat-litter-6-5-lb-bag", sizeLabel: "6.5 lb bag", weightG: 2948, priceCents: 1742, stock: 8 },
     ],
     litter: {
       scent: "Unscented",
@@ -3192,7 +3192,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/petsafe-scoopfree-crystal-cat-litter-box-tray-refill-with-fragrance-free-crystals.webp",
     artKind: "tray",
     variants: [
-      { sku: "petsafe-scoopfree-crystal-cat-litter-box-tray-refill-with-fragrance-free-crystals-3-count", sizeLabel: "3 count", packCount: 3, priceCents: 6995 },
+      { sku: "petsafe-scoopfree-crystal-cat-litter-box-tray-refill-with-fragrance-free-crystals-3-count", sizeLabel: "3 count", packCount: 3, priceCents: 6995, stock: 52 },
     ],
     litter: {
       scent: "Fragrance-free",
@@ -3211,7 +3211,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/pidan-signature-tofu-blend-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "pidan-signature-tofu-blend-cat-litter-21-16-lb-bundle", sizeLabel: "21.16 lb bundle", weightG: 9598, priceCents: 4999 },
+      { sku: "pidan-signature-tofu-blend-cat-litter-21-16-lb-bundle", sizeLabel: "21.16 lb bundle", weightG: 9598, priceCents: 4999, stock: 17 },
     ],
     litter: {
       features: [],
@@ -3229,7 +3229,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/boxiecat-air-probiotic-lightweight-clumping-cat-and-kitty-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "boxiecat-air-probiotic-lightweight-clumping-cat-and-kitty-litter-11-5-lb-bag", sizeLabel: "11.5 lb bag", weightG: 5216, priceCents: 3399 },
+      { sku: "boxiecat-air-probiotic-lightweight-clumping-cat-and-kitty-litter-11-5-lb-bag", sizeLabel: "11.5 lb bag", weightG: 5216, priceCents: 3399, stock: 26 },
     ],
     litter: {
       features: ["clumping", "lightweight"],
@@ -3247,7 +3247,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/lady-n-low-tracking-pellet-unscented-clumping-flushable-tofu-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "lady-n-low-tracking-pellet-unscented-clumping-flushable-tofu-cat-litter-9-lb-bag", sizeLabel: "9 lb bag", weightG: 4082, priceCents: 2599 },
+      { sku: "lady-n-low-tracking-pellet-unscented-clumping-flushable-tofu-cat-litter-9-lb-bag", sizeLabel: "9 lb bag", weightG: 4082, priceCents: 2599, stock: 79 },
     ],
     litter: {
       scent: "Unscented",
@@ -3268,7 +3268,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/litter-genie-light-clumping-clay-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "litter-genie-light-clumping-clay-cat-litter-32-lb-pack", sizeLabel: "32 lb pack", weightG: 14515, priceCents: 1999 },
+      { sku: "litter-genie-light-clumping-clay-cat-litter-32-lb-pack", sizeLabel: "32 lb pack", weightG: 14515, priceCents: 1999, stock: 52 },
     ],
     litter: {
       features: ["clumping"],
@@ -3286,7 +3286,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/snappy-tom-natural-unscented-non-clumping-crystal-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "snappy-tom-natural-unscented-non-clumping-crystal-cat-litter-4-4-lb-box", sizeLabel: "4.4 lb box", weightG: 1996, priceCents: 1349 },
+      { sku: "snappy-tom-natural-unscented-non-clumping-crystal-cat-litter-4-4-lb-box", sizeLabel: "4.4 lb box", weightG: 1996, priceCents: 1349, stock: 54 },
     ],
     litter: {
       scent: "Unscented",
@@ -3305,7 +3305,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/skoon-unscented-non-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "skoon-unscented-non-clumping-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 2995 },
+      { sku: "skoon-unscented-non-clumping-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 2995, stock: 5 },
     ],
     litter: {
       scent: "Unscented",
@@ -3324,7 +3324,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/fukumaru-tofu-and-corn-starch-unscented-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "fukumaru-tofu-and-corn-starch-unscented-clumping-cat-litter-6-lb-bag-case-of-4", sizeLabel: "6 lb bag, case of 4", weightG: 10888, packCount: 4, priceCents: 4850 },
+      { sku: "fukumaru-tofu-and-corn-starch-unscented-clumping-cat-litter-6-lb-bag-case-of-4", sizeLabel: "6 lb bag, case of 4", weightG: 10888, packCount: 4, priceCents: 4850, stock: 13 },
     ],
     litter: {
       scent: "Unscented",
@@ -3343,7 +3343,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/sustainably-yours-health-monitoring-formula-clumping-corn-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "sustainably-yours-health-monitoring-formula-clumping-corn-cat-litter-10-lb-bag", sizeLabel: "10 lb bag", weightG: 4536, priceCents: 2899 },
+      { sku: "sustainably-yours-health-monitoring-formula-clumping-corn-cat-litter-10-lb-bag", sizeLabel: "10 lb bag", weightG: 4536, priceCents: 2899, stock: 29 },
     ],
     litter: {
       features: ["clumping"],
@@ -3361,7 +3361,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/els-pet-premium-unscented-clumping-clay-sensitive-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "els-pet-premium-unscented-clumping-clay-sensitive-cat-litter-7-5-lb-bag", sizeLabel: "7.5 lb bag", weightG: 3402, priceCents: 3899 },
+      { sku: "els-pet-premium-unscented-clumping-clay-sensitive-cat-litter-7-5-lb-bag", sizeLabel: "7.5 lb bag", weightG: 3402, priceCents: 3899, stock: 6 },
     ],
     litter: {
       scent: "Unscented",
@@ -3380,7 +3380,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/petsafe-scoopfree-premium-lavender-crystal-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "petsafe-scoopfree-premium-lavender-crystal-cat-litter-8-lb-bag-3-count", sizeLabel: "8 lb bag, 3 count", weightG: 10887, packCount: 3, priceCents: 6699 },
+      { sku: "petsafe-scoopfree-premium-lavender-crystal-cat-litter-8-lb-bag-3-count", sizeLabel: "8 lb bag, 3 count", weightG: 10887, packCount: 3, priceCents: 6699, stock: 53 },
     ],
     litter: {
       scent: "Lavender",
@@ -3399,7 +3399,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/michu-ocean-fresh-scented-natural-clumping-flushable-tofu-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "michu-ocean-fresh-scented-natural-clumping-flushable-tofu-cat-litter-5-5-lb-bag", sizeLabel: "5.5 lb bag", weightG: 2495, priceCents: 1499 },
+      { sku: "michu-ocean-fresh-scented-natural-clumping-flushable-tofu-cat-litter-5-5-lb-bag", sizeLabel: "5.5 lb bag", weightG: 2495, priceCents: 1499, stock: 22 },
     ],
     litter: {
       scent: "Ocean Fresh",
@@ -3420,7 +3420,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/dofu-cat-tofu-spa-bloom-scented-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "dofu-cat-tofu-spa-bloom-scented-clumping-cat-litter-13-2-lb-bag", sizeLabel: "13.2 lb bag", weightG: 5987, priceCents: 3469 },
+      { sku: "dofu-cat-tofu-spa-bloom-scented-clumping-cat-litter-13-2-lb-bag", sizeLabel: "13.2 lb bag", weightG: 5987, priceCents: 3469, stock: 46 },
     ],
     litter: {
       scent: "Bloom",
@@ -3439,7 +3439,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/swheat-scoop-fresh-linen-scented-natural-clumping-wheat-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "swheat-scoop-fresh-linen-scented-natural-clumping-wheat-cat-litter-14-lb-bag", sizeLabel: "14 lb bag", weightG: 6350, priceCents: 1764 },
+      { sku: "swheat-scoop-fresh-linen-scented-natural-clumping-wheat-cat-litter-14-lb-bag", sizeLabel: "14 lb bag", weightG: 6350, priceCents: 1764, stock: 41 },
     ],
     litter: {
       scent: "Fresh linen",
@@ -3458,7 +3458,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/catspot-litter-clumping-coconut-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "catspot-litter-clumping-coconut-cat-litter-8-5-lb-bag", sizeLabel: "8.5 lb bag", weightG: 3856, priceCents: 1835 },
+      { sku: "catspot-litter-clumping-coconut-cat-litter-8-5-lb-bag", sizeLabel: "8.5 lb bag", weightG: 3856, priceCents: 1835, stock: 39 },
     ],
     litter: {
       features: ["clumping"],
@@ -3476,7 +3476,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/checkup-health-indicator-color-changing-odor-control-non-clumping-crystal-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "checkup-health-indicator-color-changing-odor-control-non-clumping-crystal-cat-litter-6-lb-bag", sizeLabel: "6 lb bag", weightG: 2722, priceCents: 1995 },
+      { sku: "checkup-health-indicator-color-changing-odor-control-non-clumping-crystal-cat-litter-6-lb-bag", sizeLabel: "6 lb bag", weightG: 2722, priceCents: 1995, stock: 40 },
     ],
     litter: {
       features: ["crystal"],
@@ -3494,7 +3494,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/happy-tik-bamboo-fiber-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "happy-tik-bamboo-fiber-clumping-cat-litter-5-3-lb-bag", sizeLabel: "5.3 lb bag", weightG: 2404, priceCents: 1428 },
+      { sku: "happy-tik-bamboo-fiber-clumping-cat-litter-5-3-lb-bag", sizeLabel: "5.3 lb bag", weightG: 2404, priceCents: 1428, stock: 15 },
     ],
     litter: {
       features: ["clumping"],
@@ -3512,7 +3512,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/michu-naturemix-jasmine-scented-clumping-tofu-and-cassava-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "michu-naturemix-jasmine-scented-clumping-tofu-and-cassava-cat-litter-5-5-lb-bag", sizeLabel: "5.5 lb bag", weightG: 2495, priceCents: 1385 },
+      { sku: "michu-naturemix-jasmine-scented-clumping-tofu-and-cassava-cat-litter-5-5-lb-bag", sizeLabel: "5.5 lb bag", weightG: 2495, priceCents: 1385, stock: 84 },
     ],
     litter: {
       scent: "Jasmine",
@@ -3531,7 +3531,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/neakasa-natural-cassava-and-tofu-blend-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "neakasa-natural-cassava-and-tofu-blend-cat-litter-5-9-lb-bag-2-count", sizeLabel: "5.9 lb bag, 2 count", weightG: 5352, packCount: 2, priceCents: 2799 },
+      { sku: "neakasa-natural-cassava-and-tofu-blend-cat-litter-5-9-lb-bag-2-count", sizeLabel: "5.9 lb bag, 2 count", weightG: 5352, packCount: 2, priceCents: 2799, stock: 73 },
     ],
     litter: {
       features: ["natural"],
@@ -3549,7 +3549,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/green-prairie-ricefresh-clumping-unscented-natural-pebbles-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "green-prairie-ricefresh-clumping-unscented-natural-pebbles-cat-litter-10-lb-bag", sizeLabel: "10 lb bag", weightG: 4536, priceCents: 1399 },
+      { sku: "green-prairie-ricefresh-clumping-unscented-natural-pebbles-cat-litter-10-lb-bag", sizeLabel: "10 lb bag", weightG: 4536, priceCents: 1399, stock: 86 },
     ],
     litter: {
       scent: "Unscented",
@@ -3568,7 +3568,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/naturally-non-allergic-quick-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "naturally-non-allergic-quick-clumping-cat-litter-11-lb-bag", sizeLabel: "11 lb bag", weightG: 4990, priceCents: 2598 },
+      { sku: "naturally-non-allergic-quick-clumping-cat-litter-11-lb-bag", sizeLabel: "11 lb bag", weightG: 4990, priceCents: 2598, stock: 63 },
     ],
     litter: {
       features: ["clumping", "natural"],
@@ -3586,7 +3586,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/scoochie-pet-clever-clump-x-tra-strength-unscented-natural-bentonite-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "scoochie-pet-clever-clump-x-tra-strength-unscented-natural-bentonite-cat-litter-18-5-lb-box", sizeLabel: "18.5 lb box", weightG: 8391, priceCents: 2500 },
+      { sku: "scoochie-pet-clever-clump-x-tra-strength-unscented-natural-bentonite-cat-litter-18-5-lb-box", sizeLabel: "18.5 lb box", weightG: 8391, priceCents: 2500, stock: 34 },
     ],
     litter: {
       scent: "Unscented",
@@ -3605,7 +3605,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/yucaloo-small-grains-natural-unscented-100-cassava-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "yucaloo-small-grains-natural-unscented-100-cassava-cat-litter-10-lb-bag", sizeLabel: "10 lb bag", weightG: 4536, priceCents: 2699 },
+      { sku: "yucaloo-small-grains-natural-unscented-100-cassava-cat-litter-10-lb-bag", sizeLabel: "10 lb bag", weightG: 4536, priceCents: 2699, stock: 86 },
     ],
     litter: {
       scent: "Unscented",
@@ -3624,7 +3624,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/pea-buddy-pea-based-sweet-peach-scented-tofu-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "pea-buddy-pea-based-sweet-peach-scented-tofu-cat-litter-5-5-lb-bag-2-count", sizeLabel: "5.5 lb bag, 2 count", weightG: 4990, packCount: 2, priceCents: 2995 },
+      { sku: "pea-buddy-pea-based-sweet-peach-scented-tofu-cat-litter-5-5-lb-bag-2-count", sizeLabel: "5.5 lb bag, 2 count", weightG: 4990, packCount: 2, priceCents: 2995, stock: 64 },
     ],
     litter: {
       scent: "Sweet peach",
@@ -3643,7 +3643,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/laqu-eco-litter-sensitive-prefilled-disposable-cat-litter-box.webp",
     artKind: "tray",
     variants: [
-      { sku: "laqu-eco-litter-sensitive-prefilled-disposable-cat-litter-box-7-9-lb-box", sizeLabel: "7.9 lb box", weightG: 3583, priceCents: 3099 },
+      { sku: "laqu-eco-litter-sensitive-prefilled-disposable-cat-litter-box-7-9-lb-box", sizeLabel: "7.9 lb box", weightG: 3583, priceCents: 3099, stock: 94 },
     ],
     litter: {
       features: [],
@@ -3661,7 +3661,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/next-gen-pet-products-cypress-fresh-unscented-clumping-wood-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "next-gen-pet-products-cypress-fresh-unscented-clumping-wood-cat-litter-6-lb-bag", sizeLabel: "6 lb bag", weightG: 2722, priceCents: 2075 },
+      { sku: "next-gen-pet-products-cypress-fresh-unscented-clumping-wood-cat-litter-6-lb-bag", sizeLabel: "6 lb bag", weightG: 2722, priceCents: 2075, stock: 64 },
     ],
     litter: {
       scent: "Unscented",
@@ -3680,7 +3680,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/petkit-urine-monitor-crystal-dust-free-cat-litter-set.webp",
     artKind: "sack",
     variants: [
-      { sku: "petkit-urine-monitor-crystal-dust-free-cat-litter-set-4-5-lb-bag-4-count", sizeLabel: "4.5 lb bag, 4 count", weightG: 8164, packCount: 4, priceCents: 7999 },
+      { sku: "petkit-urine-monitor-crystal-dust-free-cat-litter-set-4-5-lb-bag-4-count", sizeLabel: "4.5 lb bag, 4 count", weightG: 8164, packCount: 4, priceCents: 7999, stock: 55 },
     ],
     litter: {
       features: ["crystal"],
@@ -3698,7 +3698,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/michu-natural-watermelon-scented-clumping-tofu-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "michu-natural-watermelon-scented-clumping-tofu-cat-litter-5-5-lb-bag-case-of-6", sizeLabel: "5.5 lb bag, case of 6", weightG: 14970, packCount: 6, priceCents: 7982 },
+      { sku: "michu-natural-watermelon-scented-clumping-tofu-cat-litter-5-5-lb-bag-case-of-6", sizeLabel: "5.5 lb bag, case of 6", weightG: 14970, packCount: 6, priceCents: 7982, stock: 74 },
     ],
     litter: {
       scent: "Watermelon",
@@ -3717,7 +3717,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/laqu-eco-litter-classic-unscented-seaweed-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "laqu-eco-litter-classic-unscented-seaweed-cat-litter-7-9-lb-box", sizeLabel: "7.9 lb box", weightG: 3583, priceCents: 2199 },
+      { sku: "laqu-eco-litter-classic-unscented-seaweed-cat-litter-7-9-lb-box", sizeLabel: "7.9 lb box", weightG: 3583, priceCents: 2199, stock: 31 },
     ],
     litter: {
       scent: "Unscented",
@@ -3736,7 +3736,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/opet-corn-and-cassava-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "opet-corn-and-cassava-clumping-cat-litter-13-x-13-x-6-5-in", sizeLabel: "13 x 13 x 6.5-in", priceCents: 3949 },
+      { sku: "opet-corn-and-cassava-clumping-cat-litter-13-x-13-x-6-5-in", sizeLabel: "13 x 13 x 6.5-in", priceCents: 3949, stock: 77 },
     ],
     litter: {
       features: ["clumping"],
@@ -3754,7 +3754,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/clover-organic-grass-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "clover-organic-grass-cat-litter-12-lb", sizeLabel: "12 lb", weightG: 5443, priceCents: 2400 },
+      { sku: "clover-organic-grass-cat-litter-12-lb", sizeLabel: "12 lb", weightG: 5443, priceCents: 2400, stock: 93 },
     ],
     litter: {
       features: [],
@@ -3772,7 +3772,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/pea-buddy-canadian-pea-based-clumping-tofu-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "pea-buddy-canadian-pea-based-clumping-tofu-cat-litter-5-51-lb-bag", sizeLabel: "5.51 lb bag", weightG: 2499, priceCents: 1499 },
+      { sku: "pea-buddy-canadian-pea-based-clumping-tofu-cat-litter-5-51-lb-bag", sizeLabel: "5.51 lb bag", weightG: 2499, priceCents: 1499, stock: 43 },
     ],
     litter: {
       features: ["clumping"],
@@ -3790,7 +3790,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/petkit-crystal-cat-litter-fresh-green.webp",
     artKind: "sack",
     variants: [
-      { sku: "petkit-crystal-cat-litter-fresh-green-4-5-lb-bag-case-of-4", sizeLabel: "4.5 lb bag, case of 4", weightG: 8164, packCount: 4, priceCents: 7999 },
+      { sku: "petkit-crystal-cat-litter-fresh-green-4-5-lb-bag-case-of-4", sizeLabel: "4.5 lb bag, case of 4", weightG: 8164, packCount: 4, priceCents: 7999, stock: 77 },
     ],
     litter: {
       scent: "Fresh Green",
@@ -3809,7 +3809,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/pidan-clumping-cornstarch-and-tofu-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "pidan-clumping-cornstarch-and-tofu-cat-litter-5-29-lb-bag", sizeLabel: "5.29 lb bag", weightG: 2400, priceCents: 1500 },
+      { sku: "pidan-clumping-cornstarch-and-tofu-cat-litter-5-29-lb-bag", sizeLabel: "5.29 lb bag", weightG: 2400, priceCents: 1500, stock: 76 },
     ],
     litter: {
       features: ["clumping"],
@@ -3827,7 +3827,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/small-pet-select-pelleted-hemp-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "small-pet-select-pelleted-hemp-cat-litter-20-lb-box", sizeLabel: "20 lb box", weightG: 9072, priceCents: 2999 },
+      { sku: "small-pet-select-pelleted-hemp-cat-litter-20-lb-box", sizeLabel: "20 lb box", weightG: 9072, priceCents: 2999, stock: 8 },
     ],
     litter: {
       features: [],
@@ -3845,7 +3845,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/pea-buddy-pea-based-10-tea-powder-scented-eco-friendly-tofu-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "pea-buddy-pea-based-10-tea-powder-scented-eco-friendly-tofu-cat-litter-4-85-lb-bag-2-count", sizeLabel: "4.85 lb bag, 2 count", weightG: 4400, packCount: 2, priceCents: 3195 },
+      { sku: "pea-buddy-pea-based-10-tea-powder-scented-eco-friendly-tofu-cat-litter-4-85-lb-bag-2-count", sizeLabel: "4.85 lb bag, 2 count", weightG: 4400, packCount: 2, priceCents: 3195, stock: 68 },
     ],
     litter: {
       scent: "Scented",
@@ -3864,7 +3864,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/crystal-clean-fresh-scent-non-clumping-odor-control-crystal-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "crystal-clean-fresh-scent-non-clumping-odor-control-crystal-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 2599 },
+      { sku: "crystal-clean-fresh-scent-non-clumping-odor-control-crystal-cat-litter-8-lb-bag", sizeLabel: "8 lb bag", weightG: 3629, priceCents: 2599, stock: 46 },
     ],
     litter: {
       scent: "Fresh scent",
@@ -3883,7 +3883,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/michu-natural-peach-scented-clumping-tofu-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "michu-natural-peach-scented-clumping-tofu-cat-litter-5-5-lb-bag-case-of-6", sizeLabel: "5.5 lb bag, case of 6", weightG: 14970, packCount: 6, priceCents: 8349 },
+      { sku: "michu-natural-peach-scented-clumping-tofu-cat-litter-5-5-lb-bag-case-of-6", sizeLabel: "5.5 lb bag, case of 6", weightG: 14970, packCount: 6, priceCents: 8349, stock: 99 },
     ],
     litter: {
       scent: "Peach",
@@ -3902,7 +3902,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/cranky-frank-hemp-kitty-litter-unscented-non-clumping-hemp-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "cranky-frank-hemp-kitty-litter-unscented-non-clumping-hemp-cat-litter-15-lb-bag-10-l", sizeLabel: "15 lb bag, 10-L", weightG: 6804, priceCents: 2495 },
+      { sku: "cranky-frank-hemp-kitty-litter-unscented-non-clumping-hemp-cat-litter-15-lb-bag-10-l", sizeLabel: "15 lb bag, 10-L", weightG: 6804, priceCents: 2495, stock: 56 },
     ],
     litter: {
       scent: "Unscented",
@@ -3921,7 +3921,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/pet-marvel-creamy-plant-based-cassava-scented-clumping-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "pet-marvel-creamy-plant-based-cassava-scented-clumping-cat-litter-5-5-lb-bag-case-of-2", sizeLabel: "5.5 lb bag, case of 2", weightG: 4990, packCount: 2, priceCents: 2999 },
+      { sku: "pet-marvel-creamy-plant-based-cassava-scented-clumping-cat-litter-5-5-lb-bag-case-of-2", sizeLabel: "5.5 lb bag, case of 2", weightG: 4990, packCount: 2, priceCents: 2999, stock: 14 },
     ],
     litter: {
       scent: "Scented",
@@ -3940,7 +3940,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/natural-paw-tofu-cat-litter-refill-bag.webp",
     artKind: "sack",
     variants: [
-      { sku: "natural-paw-tofu-cat-litter-refill-bag-4-5-lb-bag", sizeLabel: "4.5 lb bag", weightG: 2041, priceCents: 3094 },
+      { sku: "natural-paw-tofu-cat-litter-refill-bag-4-5-lb-bag", sizeLabel: "4.5 lb bag", weightG: 2041, priceCents: 3094, stock: 40 },
     ],
     litter: {
       features: ["natural"],
@@ -3958,7 +3958,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/catfidence-organic-bamboo-unscented-non-clumping-bamboo-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "catfidence-organic-bamboo-unscented-non-clumping-bamboo-cat-litter-7-lb-bag", sizeLabel: "7 lb bag", weightG: 3175, priceCents: 1999 },
+      { sku: "catfidence-organic-bamboo-unscented-non-clumping-bamboo-cat-litter-7-lb-bag", sizeLabel: "7 lb bag", weightG: 3175, priceCents: 1999, stock: 70 },
     ],
     litter: {
       scent: "Unscented",
@@ -3977,7 +3977,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/petsafe-scoopfree-lavender-crystal-litter-trays.webp",
     artKind: "tray",
     variants: [
-      { sku: "petsafe-scoopfree-lavender-crystal-litter-trays-3-pack", sizeLabel: "3-Pack", packCount: 3, priceCents: 7349 },
+      { sku: "petsafe-scoopfree-lavender-crystal-litter-trays-3-pack", sizeLabel: "3-Pack", packCount: 3, priceCents: 7349, stock: 52 },
     ],
     litter: {
       scent: "Lavender",
@@ -3996,7 +3996,7 @@ export const chewyLitterProducts: ProductData[] = [
     imageUrl: "/products/petkit-urine-health-ph-monitor-clumping-tofu-cat-litter.webp",
     artKind: "sack",
     variants: [
-      { sku: "petkit-urine-health-ph-monitor-clumping-tofu-cat-litter-5-2-lb-bag-4-count", sizeLabel: "5.2 lb bag, 4 count", weightG: 9435, packCount: 4, priceCents: 5499 },
+      { sku: "petkit-urine-health-ph-monitor-clumping-tofu-cat-litter-5-2-lb-bag-4-count", sizeLabel: "5.2 lb bag, 4 count", weightG: 9435, packCount: 4, priceCents: 5499, stock: 77 },
     ],
     litter: {
       features: ["clumping"],

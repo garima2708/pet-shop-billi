@@ -585,7 +585,7 @@ export const products: ProductData[] = [
     artTone: "#FFD25A",
     variants: [
       { sku: "michu-green-tea-tofu-litter", sizeLabel: "5.5 lb bag", weightG: 2495, packCount: 1, priceCents: 1499, stock: 27 },
-      { sku: "michu-green-tea-tofu-litter-5-5-lb-bag-case-of-6", sizeLabel: "5.5 lb bag, case of 6", weightG: 14970, packCount: 6, priceCents: 8349 },
+      { sku: "michu-green-tea-tofu-litter-5-5-lb-bag-case-of-6", sizeLabel: "5.5 lb bag, case of 6", weightG: 14970, packCount: 6, priceCents: 8349, stock: 83 },
     ],
     litter: { scent: "Green tea", usageInstructions: "Pour 2 to 3 inches of litter into a clean, dry box. Scoop clumps daily and top up as needed. Replace all of it every 2 to 3 weeks. Keep the bag closed and dry, as the pellets soften in damp air.", disposalInstructions: "Small amounts can be flushed, a few clumps at a time, where local rules allow. Don't flush if you have a septic tank or low-flow toilet. It can also go in green waste or compost that won't be used on food plants.", lastsDays: 20, isFlushable: true, isBiodegradable: true, features: ["clumping", "natural"], materials: ["tofu"] },
   },
@@ -714,7 +714,7 @@ export const products: ProductData[] = [
     artTone: "#E98A7B",
     variants: [
       { sku: "worlds-best-multi-cat-unscented-15-lb", sizeLabel: "15 lb bag", weightG: 6804, packCount: 1, priceCents: 1799, stock: 34 },
-      { sku: "worlds-best-multi-cat-corn-litter-28-lb-bag", sizeLabel: "28 lb bag", weightG: 12701, priceCents: 3599 },
+      { sku: "worlds-best-multi-cat-corn-litter-28-lb-bag", sizeLabel: "28 lb bag", weightG: 12701, priceCents: 3599, stock: 70 },
     ],
     litter: {
       scent: "Unscented",

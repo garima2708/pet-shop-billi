@@ -11,8 +11,8 @@ export const pharmacyProducts: ProductData[] = [
     imageUrl: "/products/skyec-cat-star.webp",
     artKind: "dropper",
     variants: [
-      { sku: "skyec-cat-star-100-ml", sizeLabel: "100 mL bottle", priceCents: 262 },
-      { sku: "skyec-cat-star-200-ml", sizeLabel: "200 mL bottle", priceCents: 382 },
+      { sku: "skyec-cat-star-100-ml", sizeLabel: "100 mL bottle", priceCents: 262, stock: 69 },
+      { sku: "skyec-cat-star-200-ml", sizeLabel: "200 mL bottle", priceCents: 382, stock: 91 },
     ],
     pharmacy: {
       form: "liquid",
@@ -29,7 +29,7 @@ export const pharmacyProducts: ProductData[] = [
     description: "Feli-D is a veterinary oral dewormer for kittens and young cats up to one year old. Its label lists treatment of infections caused by roundworms, hookworms and whipworms. The 15 mL bottle comes with a dropper for measuring the prescribed dose.",
     imageUrl: "/products/areion-feli-d.webp",
     artKind: "dropper",
-    variants: [{ sku: "areion-feli-d-15-ml", sizeLabel: "15 mL bottle", priceCents: 141 }],
+    variants: [{ sku: "areion-feli-d-15-ml", sizeLabel: "15 mL bottle", priceCents: 141, stock: 84 }],
     pharmacy: {
       form: "liquid",
       activeIngredients: "Each 1 mL contains 14.4 mg pyrantel pamoate and 15 mg febantel in a flavored base.",
@@ -47,7 +47,7 @@ export const pharmacyProducts: ProductData[] = [
     description: "Himpyrin is a 30 mL herbal veterinary liquid for cats and dogs. Himalaya markets it to help manage fever and the pain and inflammation that may accompany it. The feline directions differ from the directions for dogs.",
     imageUrl: "/products/himalaya-himpyrin.webp",
     artKind: "dropper",
-    variants: [{ sku: "himalaya-himpyrin-30-ml", sizeLabel: "30 mL bottle", priceCents: 158 }],
+    variants: [{ sku: "himalaya-himpyrin-30-ml", sizeLabel: "30 mL bottle", priceCents: 158, stock: 44 }],
     pharmacy: {
       form: "liquid",
       activeIngredients: "Tinospora gulancha (guduchi) and sweet flag (vacha).",
@@ -63,7 +63,7 @@ export const pharmacyProducts: ProductData[] = [
     description: "Relaxzyme Small is a film-coated veterinary enzyme tablet for cats and small dogs. Vivaldis describes it as supportive care for swelling and inflammation associated with injuries or surgery. This is the Small formulation in a pack of ten tablets.",
     imageUrl: "/products/vivaldis-relaxzyme-small.webp",
     artKind: "pills",
-    variants: [{ sku: "vivaldis-relaxzyme-small-10-tablets", sizeLabel: "10 tablets", packCount: 10, priceCents: 271 }],
+    variants: [{ sku: "vivaldis-relaxzyme-small-10-tablets", sizeLabel: "10 tablets", packCount: 10, priceCents: 271, stock: 12 }],
     pharmacy: {
       form: "tablet",
       activeIngredients: "Per tablet, at least 2,750 units of plant, fungal and bacterial proteases, 36 mg amla extract and 12 mg rutin.",
@@ -80,7 +80,7 @@ export const pharmacyProducts: ProductData[] = [
     description: "CalmingCAT is a complementary feed for cats in a 100 mL squeeze tube. The paste is formulated to support calm during routine changes such as travel, moving or veterinary visits. It can be offered from the tube or mixed into food.",
     imageUrl: "/products/bio-petactive-calmingcat-paste.webp",
     artKind: "tube",
-    variants: [{ sku: "bio-petactive-calmingcat-paste-100-ml", sizeLabel: "100 mL tube", priceCents: 1056 }],
+    variants: [{ sku: "bio-petactive-calmingcat-paste-100-ml", sizeLabel: "100 mL tube", priceCents: 1056, stock: 13 }],
     pharmacy: {
       form: "gel",
       activeIngredients: "L-tryptophan, L-theanine, chamomile, passionflower, ginger root and B vitamins, including thiamine.",
