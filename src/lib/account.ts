@@ -8,7 +8,7 @@ import * as s from "@/db/schema";
 import { CLINIC_TZ, ensureSlots, LEAD_HOURS } from "@/server/availability";
 import { recentOrdersWithLines } from "@/server/orders";
 import type { AskData } from "@/components/AskBilli";
-import { getDoctors, getPicks, getProducts, getVisitTypes, productsBySlugs } from "./catalog";
+import { getProducts, productsBySlugs } from "./catalog";
 import type { Cat, Order, Product, RegularBuy } from "./catalog-types";
 
 const TZ = CLINIC_TZ;
@@ -175,29 +175,6 @@ const freeSlots = () =>
     .where(and(isNull(s.appointments.id), eq(s.doctors.isActive, true), gte(s.doctorSlots.startsAt, new Date(Date.now() + LEAD_HOURS * 3_600_000))))
     .orderBy(asc(s.doctorSlots.startsAt), asc(s.doctors.id));
 
-// Open times for the chat's booking flow: the doctor with the soonest free slot, and
-// up to `days` of their days with three times each (earliest, middle, latest).
-export async function getFreeTimes(days = 3): Promise<{ doctorName: string | null; times: [string, string[]][] }> {
-  await io(); // depends on the time now
-  await ensureSlots();
-  const free = await freeSlots().limit(2000);
-  const doctor = free[0]?.doctor;
-  const byDay = new Map<string, Date[]>();
-  for (const f of free.filter((x) => x.doctor === doctor)) {
-    const label = f.startsAt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: TZ });
-    byDay.set(label, [...(byDay.get(label) ?? []), f.startsAt]);
-  }
-  const time = (d: Date) => d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: TZ });
-  return {
-    doctorName: free[0]?.doctorName ?? null,
-    times: [...byDay]
-      .slice(0, days)
-      .map(([label, times]) => [label, unique([times[0], times[Math.floor(times.length / 2)], times.at(-1)!].map(time))]),
-  };
-}
-
-const unique = <T,>(xs: T[]) => [...new Set(xs)];
-
 // visitType: the only kind of visit this time is open to, or null for any.
 export type OpenTime = { slotId: number; label: string; visitType: string | null };
 export type OpenDay = { weekday: string; day: string; month: string; times: OpenTime[] };
@@ -223,39 +200,15 @@ export async function getOpenDays(count = 6): Promise<Record<string, OpenDay[]>>
   return out;
 }
 
-// Everything Ask Billi's chat states as fact. Signed-out visitors get the shop data
-// (fees, free times, picks) but no cats or orders.
+// What Ask Billi's side panel shows: the customer's cats and what they usually get.
+// Signed-out visitors get neither.
 export async function getAskData(userId: number | null): Promise<AskData> {
-  const topics = ["food", "treats", "litter", "toys", "pharmacy"] as const;
-  const [doctors, visitTypes, freeTimes, pickLists, cats, orders, regularBuys] = await Promise.all([
-    getDoctors(),
-    getVisitTypes(),
-    getFreeTimes(),
-    Promise.all(topics.map((t) => getPicks(`ask-${t}`))),
-    userId ? db.select({ name: s.cats.name }).from(s.cats).where(eq(s.cats.userId, userId)).orderBy(asc(s.cats.createdAt), asc(s.cats.id)) : [],
-    userId ? getAccountOrders(userId, 5) : [],
-    userId ? getRegularBuys(userId) : ({} as Record<string, RegularBuy[]>),
+  if (!userId) return { signedIn: false, cats: [], regularBuys: {}, products: {} };
+  const [cats, regularBuys] = await Promise.all([
+    db.select({ name: s.cats.name }).from(s.cats).where(eq(s.cats.userId, userId)).orderBy(asc(s.cats.createdAt), asc(s.cats.id)),
+    getRegularBuys(userId),
   ]);
-  const latest = orders.find((o) => o.status !== "Cancelled");
   const products: Record<string, Product> = {};
-  for (const p of pickLists.flat()) products[p.slug] = p;
-  const regularSlugs = Object.values(regularBuys).flat().map((r) => r.slug);
-  for (const p of await productsBySlugs(regularSlugs)) products[p.slug] = p;
-  return {
-    signedIn: userId !== null,
-    cats,
-    latestOrder: latest
-      ? {
-          ...latest,
-          itemCount: latest.lines.reduce((n, l) => n + l.qty, 0),
-          state: latest.status === "Delivered" ? "delivered" : latest.status === "On the way" ? "shipped" : "preparing",
-        }
-      : null,
-    regularBuys,
-    doctorName: freeTimes.doctorName ?? doctors[0]?.name ?? "one of our doctors",
-    visitTypes,
-    freeTimes: freeTimes.times,
-    picks: Object.fromEntries(topics.map((t, i) => [t, pickLists[i].map((p) => p.slug)])) as AskData["picks"],
-    products,
-  };
+  for (const p of await productsBySlugs(Object.values(regularBuys).flat().map((r) => r.slug))) products[p.slug] = p;
+  return { signedIn: true, cats, regularBuys, products };
 }

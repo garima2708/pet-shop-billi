@@ -6,8 +6,8 @@ import { getCurrentUser } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Ask Billi" };
 
-// The chat on its own page. The question arrives in the link (?q=…), and the facts
-// the chat uses (your cats and orders, fees, free times) are loaded per request.
+// The chat on its own page. The question arrives in the link (?q=…). The side
+// panel (your cats and their regular buys) is loaded per request.
 export default function AskPage() {
   return (
     <main>

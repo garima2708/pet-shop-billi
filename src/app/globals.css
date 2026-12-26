@@ -62,6 +62,37 @@ summary:focus-visible {
 .msg {
   animation: rise 0.4s cubic-bezier(0.2, 0.8, 0.3, 1);
 }
+/* Markdown in Billi's replies. */
+.chat-md > * {
+  margin: 0 0 0.6em;
+}
+.chat-md > :last-child {
+  margin-bottom: 0;
+}
+.chat-md a {
+  text-decoration: underline;
+}
+.chat-md :is(ul, ol) {
+  padding-left: 1.3em;
+}
+.chat-md ul {
+  list-style: disc;
+}
+.chat-md ol {
+  list-style: decimal;
+}
+.chat-md :is(h1, h2, h3, h4) {
+  font-size: 1.1em;
+  font-weight: 700;
+}
+.chat-md :is(pre, table) {
+  display: block;
+  overflow-x: auto;
+}
+.chat-md :is(th, td) {
+  padding: 0.25em 0.75em 0.25em 0;
+  text-align: left;
+}
 .dot {
   animation: hop 0.9s ease-in-out infinite;
 }

@@ -1,56 +1,44 @@
 "use client";
 
+import { useChat } from "@ai-sdk/react";
+import {
+  DefaultChatTransport,
+  generateId,
+  getToolName,
+  isToolUIPart,
+  lastAssistantMessageIsCompleteWithApprovalResponses,
+  lastAssistantMessageIsCompleteWithToolCalls,
+  type UIMessage,
+} from "ai";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { cartLineFor } from "@/lib/cart-line";
-import type { Order, Product, RegularBuy, VisitType } from "@/lib/catalog-types";
+import type { Product, RegularBuy } from "@/lib/catalog-types";
 import { dollars } from "@/lib/format";
 import { useCart, type CartLine } from "./cart";
 import { CartStepper } from "./CartStepper";
 import { HeroCat } from "./HeroCat";
 import { ProductArt } from "./ProductArt";
 
-// Ask Billi: the scripted cat-care helper from the design. Replies are rule-based for
-// now; the facts in them (orders, cats, fees, free times, products) come from Postgres
-// via AskData (loaded in app/ask/page.tsx). Bookings and refunds made in the chat are
-// not saved yet.
+// Ask Billi: the cat-care chat. Replies come from an AgentBlit agent over its chat v2 API
+// (https://docs.agentblit.com/docs/chat/custom-ui). The agent keeps the conversation
+// history; the side panel's cats and regular buys come from Postgres via AskData.
 
-export type PickTopic = "food" | "treats" | "litter" | "toys" | "pharmacy";
+const API_BASE = process.env.NEXT_PUBLIC_AGENTBLIT_API_BASE?.replace(/\/$/, "");
+const AGENT_ID = process.env.NEXT_PUBLIC_AGENTBLIT_AGENT_ID?.trim();
+const CHAT_URL = API_BASE && AGENT_ID ? `${API_BASE}/api/v2/agents/${AGENT_ID}/chat` : null;
+
 export type AskData = {
   signedIn: boolean;
   cats: { name: string }[];
-  // The customer's latest order that isn't cancelled, with its item count.
-  latestOrder: (Order & { itemCount: number; state: "preparing" | "shipped" | "delivered" }) | null;
   regularBuys: Record<string, RegularBuy[]>;
-  doctorName: string;
-  visitTypes: VisitType[];
-  freeTimes: [string, string[]][];
-  picks: Record<PickTopic, string[]>; // product slugs (product_picks "ask-…")
-  products: Record<string, Product>; // every product the chat may show
+  products: Record<string, Product>; // every product in regularBuys
 };
-
-type Ticket = { kind: string; big: string; small: string };
-// A doctor visit or refund sorted in this chat, for "Sorted so far" (cart items come from the cart).
-type Sorted = { key: string; kind: string; label: string; info: string };
 
 const KIND: Record<string, string> = { food: "Food", toys: "Toy", pharmacy: "Pharmacy", litter: "Litter" };
-type Msg = {
-  me?: boolean;
-  text: string;
-  products?: string[];
-  track?: boolean;
-  card?: [string, string][];
-  slots?: [string, string[]][];
-  options?: string[];
-  next?: string;
-  ticket?: Ticket;
-  link?: { label: string; href: string };
-};
-type Topic =
-  | "bye" | "urgent" | "pharmacy" | "refund" | "cancel" | "address" | "book" | "person"
-  | "concern" | "track" | "litter" | "treats" | "toys" | "food" | "other";
-
 const prompts = [
   "Book a doctor for tomorrow morning",
   "My kitten won’t touch her food",
@@ -64,104 +52,6 @@ const prompts = [
 // The side panel's two tabs.
 type Panel = "regulars" | "sorted";
 const PANELS: Panel[] = ["regulars", "sorted"];
-
-function findTopic(t: string): Topic {
-  const has = (r: RegExp) => r.test(t);
-  if (has(/\bthank/i)) return "bye";
-  if (has(/breath|poison|toxic|seizure|bleed|collaps|hit by|(can.?t|cannot|unable|not) (to )?pee/i)) return "urgent";
-  if (has(/pharmac|medicine|\bmeds?\b|tablet|pill|flea|tick\b|worm|prescription|refill|eye drop|ear clean/i)) return "pharmacy";
-  if (has(/refund|return|money back|damaged|wrong item/i)) return "refund";
-  if (has(/cancel/i)) return "cancel";
-  if (has(/address/i)) return "address";
-  if (has(/\bbook|appointment|doctor|\bvet\b|vaccin|check.?up/i)) return "book";
-  if (has(/person|human|someone|support|complain|charged|payment|coupon/i)) return "person";
-  if (has(/\beat|sick|\bill\b|vomit|itch|pain|limp|\bhid(e|es|ing)\b|worr|sneez|won.?t touch|unwell|behav|aggress|\bpee|sofa|scared|losing weight/i)) return "concern";
-  if (has(/track|where.*(order|parcel)/i)) return "track";
-  if (has(/litter|smell|bowl|\bbed\b|carrier|brush/i)) return "litter";
-  if (has(/treat|snack|reward/i)) return "treats";
-  if (has(/toy|bored|play|scratch/i)) return "toys";
-  if (has(/buy|reorder|usual|again|food|kitten|feed|senior|need more/i)) return "food";
-  if (has(/track|order|parcel|deliver/i)) return "track";
-  return "other";
-}
-
-const noOrders = (signedIn: boolean): Msg =>
-  signedIn
-    ? { text: "I can’t see any orders on your account yet. Anything I can help you find?" }
-    : { text: "Sign in and I can look up your orders.", link: { label: "Sign in", href: "/signin?next=/ask" } };
-
-function answersFor(data: AskData): Record<Topic, Msg> {
-  const o = data.latestOrder;
-  return {
-    track: o
-      ? {
-          text:
-            o.state === "delivered"
-              ? `Order ${o.id} was delivered${o.track[3] ? ` on ${o.track[3]}` : ""}.`
-              : o.state === "shipped"
-                ? `Order ${o.id} is on the way.`
-                : `We’re getting order ${o.id} ready.`,
-          track: true,
-        }
-      : noOrders(data.signedIn),
-    refund: o
-      ? { text: `Sorry about that. Which item from order ${o.id} is it?`, options: o.lines.map((l) => `${l.name}, ${dollars(l.price)}`), next: "item" }
-      : noOrders(data.signedIn),
-    cancel: !o
-      ? noOrders(data.signedIn)
-      : o.state === "preparing"
-        ? { text: `Order ${o.id} hasn’t been packed yet, so you can still cancel it from its page.`, link: { label: `Open order ${o.id}`, href: `/orders/${o.id}` } }
-        : { text: `Order ${o.id} has already left, so I can’t cancel it. Once it arrives, tell me and I’ll set up the return.` },
-    address: !o
-      ? noOrders(data.signedIn)
-      : o.state === "preparing"
-        ? { text: `Order ${o.id} hasn’t shipped yet. Our team can change the address. Shall I pass this on?`, options: ["Yes, pass it on", "No, leave it"], next: "pass" }
-        : { text: `Order ${o.id} has already left, so I can’t change its address. Our team can try to reach the courier. Shall I pass this on?`, options: ["Yes, pass it on", "No, leave it"], next: "pass" },
-    person: { text: "I’ve passed this chat to our support team, so you won’t need to explain it again. They reply every day from 8 am to 8 pm Pacific, usually within the hour." },
-    urgent: { text: "That sounds urgent. Please don’t wait for a booking. Take your cat to the nearest 24-hour emergency vet now. If they may have eaten something poisonous, call ASPCA Animal Poison Control on (888) 426-4435." },
-    concern: { text: "I’m sorry, that’s a worry. How long has it been going on?", options: ["Since today", "A day or more", "It comes and goes"], next: "since" },
-    book: { text: "Of course. Where suits you and your cat?", options: data.visitTypes.map((v) => `${v.name}, ${dollars(v.feeCents)}`), next: "place" },
-    pharmacy: {
-      text: "These need no prescription, but the dose depends on weight, so check the label or ask the doctor. Please never use human medicine on a cat.",
-      products: data.picks.pharmacy,
-      link: { label: "Add a prescription", href: "/pharmacy" },
-    },
-    food: { text: "Here are three to start with. Tell me your cat’s age or favourite flavour and I’ll narrow it down.", products: data.picks.food },
-    treats: { text: "These three are easy to share and quick to finish.", products: data.picks.treats },
-    litter: { text: "Clumping clay is easy to scoop. Tofu litter is lighter to carry. Which shall I add?", products: data.picks.litter },
-    toys: { text: "Does your cat chase, bite or hide? Here is one for each.", products: data.picks.toys },
-    bye: { text: "Happy to help. Give your cat a scratch behind the ears from me." },
-    other: { text: "Tell me a little more and I’ll sort it out. If I can’t, I’ll bring in a person from our team." },
-  };
-}
-
-const spokenLines: Partial<Record<Topic, string>> = {
-  concern: "I’m listening.",
-  book: "Let’s get {cat} seen.",
-  refund: "Let’s put that right.",
-  cancel: "Let’s put that right.",
-  track: "It’s on its way.",
-  urgent: "Please call now.",
-  person: "Help is coming.",
-  bye: "Any time.",
-  food: "Here’s what I’d pick.",
-  treats: "Here’s what I’d pick.",
-  litter: "Here’s what I’d pick.",
-  toys: "Here’s what I’d pick.",
-  pharmacy: "Here’s what I’d pick.",
-};
-
-const freeTimesFor = (data: AskData): Msg =>
-  data.freeTimes.length
-    ? { text: "These are free. Which one works?", slots: data.freeTimes, next: "time" }
-    : { text: "There are no free times in the next two weeks. Our team can fit you in: shall I pass this on?", options: ["Yes, pass it on", "No, leave it"], next: "pass" };
-
-function replyFor(answers: Record<Topic, Msg>, t: string): [Topic, Msg] {
-  const found = findTopic(t);
-  let reply = answers[found];
-  if (found === "litter" && /usual|again/i.test(t)) reply = { ...reply, text: "Her last order was the clumping clay. Same again, or something lighter?" };
-  return [found, reply];
-}
 
 // Height of the screen below the header. The header wraps on narrow screens, so measure it.
 function useFitHeight(ref: React.RefObject<HTMLElement | null>) {
@@ -254,14 +144,15 @@ export function AskBilliHome() {
   );
 }
 
-function AskForm({ draft, setDraft, placeholder, onAsk }: { draft: string; setDraft: (v: string) => void; placeholder: string; onAsk: (t: string) => void }) {
+// onStop is set while a reply is on its way: the button then stops it instead of asking.
+function AskForm({ draft, setDraft, placeholder, onAsk, onStop }: { draft: string; setDraft: (v: string) => void; placeholder: string; onAsk: (t: string) => void; onStop?: () => void }) {
   return (
     <form
       className="flex shrink-0 gap-3"
       onSubmit={(e) => {
         e.preventDefault();
         const t = draft.trim();
-        if (t) onAsk(t);
+        if (t && !onStop) onAsk(t);
       }}
     >
       <label htmlFor="ask" className="sr-only">
@@ -275,10 +166,59 @@ function AskForm({ draft, setDraft, placeholder, onAsk }: { draft: string; setDr
         autoComplete="off"
         className="min-h-14 min-w-0 flex-1 rounded-[10px] bg-mist px-5 text-lg placeholder:text-muted"
       />
-      <button type="submit" className="press min-h-14 shrink-0 cursor-pointer rounded-[10px] bg-blue px-6 text-lg font-bold text-white md:px-8">
-        Ask
+      <button
+        key={onStop ? "stop" : "ask"}
+        type={onStop ? "button" : "submit"}
+        onClick={onStop}
+        className="press min-h-14 shrink-0 cursor-pointer rounded-[10px] bg-blue px-6 text-lg font-bold text-white md:px-8"
+      >
+        {onStop ? "Stop" : "Ask"}
       </button>
     </form>
+  );
+}
+
+const BUBBLE = "max-w-[34em] px-[22px] py-[13px] text-lg";
+const BILLI_BUBBLE = "rounded-[18px_18px_18px_4px] bg-mist";
+const CHOICE = "min-h-12 cursor-pointer rounded-lg bg-sky px-[18px] font-semibold text-blue-dark disabled:cursor-default disabled:opacity-50";
+
+// One message: the customer's words as typed, Billi's as markdown, plus any action
+// the agent needs a yes for.
+function ChatMessage({ message, canApprove, onApprove }: { message: UIMessage; canApprove: boolean; onApprove: (id: string, approved: boolean) => void }) {
+  const me = message.role === "user";
+  return (
+    <div className={`msg flex flex-col gap-2.5 ${me ? "items-end" : "items-start"}`}>
+      {message.parts.map((part, i) => {
+        if (part.type === "text" && part.text)
+          return me ? (
+            <p key={i} className={`m-0 whitespace-pre-wrap ${BUBBLE} rounded-[18px_18px_4px_18px] bg-blue text-white`}>
+              {part.text}
+            </p>
+          ) : (
+            <div key={i} className={`chat-md min-w-0 wrap-anywhere ${BUBBLE} ${BILLI_BUBBLE}`}>
+              <Markdown remarkPlugins={[remarkGfm]} disallowedElements={["img"]}>
+                {part.text}
+              </Markdown>
+            </div>
+          );
+        if (isToolUIPart(part) && part.state === "approval-requested" && !part.approval.isAutomatic)
+          return (
+            <div key={part.toolCallId} className="w-full max-w-[480px] rounded-[10px] px-6 py-4 shadow-[inset_0_0_0_1px_#D5DAE1]">
+              <p className="m-0 font-bold">Allow Billi to use “{getToolName(part)}”?</p>
+              <pre className="my-3 max-h-40 overflow-auto text-sm whitespace-pre-wrap text-muted">{JSON.stringify(part.input, null, 2)}</pre>
+              <div className="flex gap-2">
+                <button type="button" disabled={!canApprove} onClick={() => onApprove(part.approval.id, true)} className={CHOICE}>
+                  Allow
+                </button>
+                <button type="button" disabled={!canApprove} onClick={() => onApprove(part.approval.id, false)} className={CHOICE}>
+                  Don’t allow
+                </button>
+              </div>
+            </div>
+          );
+        return null;
+      })}
+    </div>
   );
 }
 
@@ -289,25 +229,24 @@ export function AskBilliFromUrl({ data }: { data: AskData }) {
 }
 
 function AskBilliChat({ initialQuestion, data }: { initialQuestion: string; data: AskData }) {
-  const first = initialQuestion;
-  const { cats, regularBuys, doctorName, products } = data;
+  const { cats, regularBuys, products } = data;
   const getProduct = (slug: string) => products[slug];
-  const answers = useMemo(() => answersFor(data), [data]);
-  const freeTimes = useMemo(() => freeTimesFor(data), [data]);
-  const [msgs, setMsgs] = useState<Msg[]>(
-    first
-      ? [{ me: true, text: first }]
-      : [{ text: "Hi, I’m Billi. Ask me about food, a doctor visit, an order or medicine.", options: [prompts[0], prompts[3], prompts[6]] }],
-  );
-  const [typing, setTyping] = useState(!!first);
-  const [topic, setTopic] = useState<Topic | null>(first ? findTopic(first) : null);
+  // One thread per chat; AgentBlit stores the history under this id.
+  const [threadId] = useState(() => generateId());
+  const [transport] = useState(() => new DefaultChatTransport({ api: CHAT_URL ?? "" }));
+  const { messages, sendMessage, status, stop, error, clearError, regenerate, addToolApprovalResponse } = useChat({
+    id: threadId,
+    transport,
+    // After an approval, carry on with the same reply.
+    sendAutomaticallyWhen: ({ messages }) =>
+      lastAssistantMessageIsCompleteWithApprovalResponses({ messages }) || lastAssistantMessageIsCompleteWithToolCalls({ messages }),
+  });
+  const busy = status === "submitted" || status === "streaming";
   const [draft, setDraft] = useState("");
-  const [memo, setMemo] = useState<{ place?: string; time?: string; item?: string[] }>({});
-  const [sorted, setSorted] = useState<Sorted[]>([]);
   const [catIdx, setCatIdx] = useState(0);
   const [panel, setPanel] = useState<Panel>("regulars");
   const catName = cats[catIdx]?.name ?? "your cat";
-  // Sorted so far = what the chat sorted (visits, refunds) + everything in the cart, wherever it was added.
+  // Sorted so far = everything in the cart, wherever it was added.
   const { lines } = useCart();
   // Every cart line seen while this page is open, so an item taken down to 0 stays listed
   // (showing 0) and can be added back. Updated during render when the cart gains a line.
@@ -315,24 +254,22 @@ function AskBilliChat({ initialQuestion, data }: { initialQuestion: string; data
   const fresh = lines.filter((l) => !seen.some((x) => x.key === l.key));
   if (fresh.length) setSeen([...seen, ...fresh]);
   const cartItems = [...seen, ...fresh];
-  const sortedCount = sorted.length + cartItems.length;
+  const sortedCount = cartItems.length;
   const logRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const fit = useFitHeight(sectionRef);
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const answeredFirst = useRef(false);
+  const sentFirst = useRef(false);
 
-  // Answer the question the page was opened with. The flag is set only once the reply lands,
-  // so a cleared timer (Strict Mode, or the route being hidden) schedules it again.
+  // Send the question the page was opened with, once. useChat stops the chat when effects
+  // are cleaned up (Strict Mode mounts twice), so send only after the mount has settled.
   useEffect(() => {
-    if (!first || answeredFirst.current) return;
+    if (!CHAT_URL || !initialQuestion || sentFirst.current) return;
     const id = setTimeout(() => {
-      answeredFirst.current = true;
-      setTyping(false);
-      setMsgs((m) => [...m, replyFor(answers, first)[1]]);
-    }, 1100);
+      sentFirst.current = true;
+      void sendMessage({ text: initialQuestion });
+    }, 0);
     return () => clearTimeout(id);
-  }, [first, answers]);
+  }, [initialQuestion, sendMessage]);
 
   // This page shows only the agent (no footer, see app/(shop)/layout.tsx) and never scrolls; only the message list does.
   // The cleanup runs when the route is hidden on navigation, so other pages scroll normally.
@@ -349,99 +286,19 @@ function AskBilliChat({ initialQuestion, data }: { initialQuestion: string; data
   useEffect(() => {
     const el = logRef.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [msgs, typing]);
+  }, [messages, status, error]);
 
-  useEffect(() => () => clearTimeout(timer.current), []);
-
-  const say = (text: string, t: Topic, reply: Msg, did?: [string, string]) => {
-    clearTimeout(timer.current);
-    setTopic(t);
-    setTyping(true);
+  const ask = (text: string) => {
+    if (!CHAT_URL || busy) return;
+    if (error) clearError();
     setDraft("");
-    setMsgs((m) => [...m, { me: true, text }]);
-    timer.current = setTimeout(() => {
-      setTyping(false);
-      setMsgs((m) => [...m, reply]);
-      if (did)
-        setSorted((d) => [...d, { key: `${t}-${d.length}`, kind: t === "book" ? "Doctor visit" : t === "refund" ? "Refund" : "Done", label: did[0], info: did[1] }]);
-    }, 1100);
+    void sendMessage({ text });
   };
 
-  const ask = (raw: string) => {
-    const t = raw.trim();
-    if (!t) return;
-    const [found, reply] = replyFor(answers, t);
-    say(t, found, reply);
-  };
-
-  const choose = (m: Msg, label: string) => {
-    switch (m.next) {
-      case "item":
-        setMemo((x) => ({ ...x, item: label.split(", ") }));
-        return say(label, "refund", { text: "Got it. What went wrong?", options: ["Arrived damaged", "Wrong item", "My cat refused it", "Changed my mind"], next: "reason" });
-      case "reason": {
-        const [name, price] = memo.item ?? ["", ""];
-        return say(label, "refund", {
-          text: "Here is your refund. Shall I send it?",
-          card: [["Item", name], ["Reason", label], ["Back to", "The way you paid"], ["Refund", price]],
-          options: ["Yes, refund me", "Not now"],
-          next: "confirm",
-        });
-      }
-      case "confirm": {
-        const [name, price] = memo.item ?? ["", ""];
-        if (label === "Not now") return say(label, "refund", { text: "No problem, nothing has changed. Ask me any time." });
-        return say(
-          label,
-          "refund",
-          { text: "All done. It usually takes 5 to 10 business days to arrive.", ticket: { kind: "Refund sent", big: price, small: `${name}, back to the way you paid` } },
-          [`Refund of ${price}`, name],
-        );
-      }
-      case "pass":
-        return say(label, "person", label.startsWith("Yes") ? answers.person : { text: "Okay, it will arrive at the address on the order." });
-      case "since":
-        return say(
-          label,
-          "concern",
-          label === "Since today"
-            ? { text: "Cats do have off days. Keep fresh water out and watch closely tonight. If your cat still isn’t right tomorrow, see a doctor. Shall I hold a slot?", options: ["Yes, find a time", "Not yet"], next: "offer" }
-            : { text: "That’s long enough to have a doctor take a look. If your cat struggles to breathe or can’t pee, go to a 24-hour emergency vet straight away. Shall I find a time?", options: ["Yes, find a time", "Not yet"], next: "offer" },
-        );
-      case "offer":
-        return say(label, "book", label.startsWith("Yes") ? answers.book : { text: "All right. Tell me if anything changes, day or night." });
-      case "place":
-        setMemo((x) => ({ ...x, place: label }));
-        return say(label, "book", freeTimes);
-      case "time": {
-        setMemo((x) => ({ ...x, time: label }));
-        const firstVisit = data.visitTypes[0];
-        const [where, fee] = (memo.place ?? (firstVisit ? `${firstVisit.name}, ${dollars(firstVisit.feeCents)}` : "Clinic visit, ")).split(", ");
-        return say(label, "book", {
-          text: "Here is the booking. Shall I confirm it?",
-          card: [["Visit", where], ["When", label], ["Doctor", doctorName], ["Fee", fee]],
-          options: ["Yes, book it", "Pick another time"],
-          next: "booked",
-        });
-      }
-      case "booked": {
-        if (!label.startsWith("Yes")) return say(label, "book", freeTimes);
-        const where = (memo.place ?? "Clinic visit").split(", ")[0];
-        const when = memo.time ?? "";
-        return say(
-          label,
-          "book",
-          { text: "You’re booked in. I’ll remind you the evening before.", ticket: { kind: `${where} for ${catName}`, big: when, small: `With ${doctorName}` } },
-          [`${where} for ${catName}`, `${when}, with ${doctorName}`],
-        );
-      }
-      default:
-        return ask(label);
-    }
-  };
-
-  const last = msgs.length - 1;
-  const spoken = typing ? "Let me look." : (topic && spokenLines[topic]?.replace("{cat}", catName)) || "I’m up. What do you need?";
+  const last = messages.at(-1);
+  // Waiting = nothing to read yet; once text arrives the reply itself shows progress.
+  const waiting = busy && !(last?.role === "assistant" && last.parts.some((p) => p.type === "text" && p.text));
+  const spoken = waiting ? "Let me look." : error ? "Something went wrong." : messages.length ? "Here to help." : "I’m up. What do you need?";
 
   return (
     // Exactly the screen below the header; only the message list scrolls.
@@ -466,7 +323,7 @@ function AskBilliChat({ initialQuestion, data }: { initialQuestion: string; data
                 <div className="leading-tight">
                   <h2 className="m-0 font-display text-[28px] leading-none font-extrabold tracking-[-0.03em]">Billi</h2>
                   <p aria-live="polite" className="mt-1.5 text-base text-muted">
-                    {typing ? "Typing…" : "Your cat care agent"}
+                    {busy ? "Typing…" : "Your cat care agent"}
                   </p>
                 </div>
                 <Link href="/" className="press inline-flex min-h-12 items-center rounded-lg bg-mist px-[22px] font-bold text-ink no-underline">
@@ -475,124 +332,45 @@ function AskBilliChat({ initialQuestion, data }: { initialQuestion: string; data
               </div>
 
               <div ref={logRef} role="log" aria-label="Chat with Billi" tabIndex={0} className="flex min-h-0 flex-1 flex-col gap-[18px] overflow-y-auto pr-2">
-                {msgs.map((m, i) => (
-                  <div key={i} className={`msg flex flex-col gap-2.5 ${m.me ? "items-end" : "items-start"}`}>
-                    <p className={`m-0 max-w-[34em] px-[22px] py-[13px] text-lg ${m.me ? "rounded-[18px_18px_4px_18px] bg-blue text-white" : "rounded-[18px_18px_18px_4px] bg-mist"}`}>{m.text}</p>
-
-                    {m.track && data.latestOrder && (
-                      <div className="w-full rounded-[10px] px-6 py-[22px] shadow-[inset_0_0_0_1px_#D5DAE1]">
-                        <div className="flex flex-wrap justify-between gap-x-5 gap-y-1">
-                          <strong className="text-xl">{data.latestOrder.status}</strong>
-                          <span className="text-muted">
-                            Order {data.latestOrder.id}, {data.latestOrder.itemCount} {data.latestOrder.itemCount === 1 ? "item" : "items"}
-                          </span>
-                        </div>
-                        <OrderTrack step={{ preparing: data.latestOrder.status === "Packed" ? 1 : 0, shipped: 2, delivered: 3 }[data.latestOrder.state]} dates={data.latestOrder.track} />
-                      </div>
-                    )}
-
-                    {m.products && (
-                      <div className="grid w-full grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">
-                        {m.products.map((slug) => {
-                          const p = getProduct(slug);
-                          if (!p) return null;
-                          return (
-                            <div key={slug} className="card flex flex-col gap-2 rounded-[10px] bg-mist p-[18px]">
-                              <div className="pic mx-auto w-28">
-                                <ProductArt kind={p.kind} tone={p.tone} />
-                              </div>
-                              <Link href={`/product/${p.slug}`} className="flex-1 text-[17px] leading-[1.3] font-bold no-underline">
-                                {p.name}
-                              </Link>
-                              <div className="flex items-center justify-between gap-2">
-                                <span className="text-[19px] font-bold">{dollars(p.sizes[0].price)}</span>
-                                <CartStepper
-                                  line={cartLineFor(p, p.flavours?.[0], 0)}
-                                  name={p.name}
-                                  onWhite={false}
-                                />
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    )}
-
-                    {m.card && (
-                      <dl className="m-0 w-full max-w-[480px] rounded-[10px] px-6 py-3.5 shadow-[inset_0_0_0_1px_#D5DAE1]">
-                        {m.card.map(([k, v]) => (
-                          <div key={k} className="flex items-baseline justify-between gap-5 py-1.5">
-                            <dt className="text-muted">{k}</dt>
-                            <dd className="m-0 text-right font-bold">{v}</dd>
-                          </div>
-                        ))}
-                      </dl>
-                    )}
-
-                    {m.slots && (
-                      <div className="grid w-full grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">
-                        {m.slots.map(([day, times]) => (
-                          <div key={day} className="rounded-[10px] bg-mist p-[18px]">
-                            <strong className="mb-3 block text-[17px]">{day}</strong>
-                            <div className="flex flex-col gap-2">
-                              {times.map((t) => (
-                                <button
-                                  key={t}
-                                  type="button"
-                                  disabled={i !== last}
-                                  onClick={() => choose(m, `${day}, ${t}`)}
-                                  className="press min-h-11 cursor-pointer rounded-md bg-white font-semibold disabled:cursor-default disabled:opacity-50"
-                                >
-                                  {t}
-                                </button>
-                              ))}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {m.ticket && (
-                      <div className="w-full max-w-[560px] rounded-[10px] bg-blue px-7 py-6 text-white">
-                        <p className="m-0 font-semibold">{m.ticket.kind}</p>
-                        <p className="mt-1.5 mb-2 font-display text-[28px] leading-none font-extrabold tracking-[-0.03em]">{m.ticket.big}</p>
-                        <p className="m-0">{m.ticket.small}</p>
-                      </div>
-                    )}
-
-                    {m.options && (
-                      <div className="flex flex-wrap gap-2">
-                        {m.options.map((o) => (
-                          <button
-                            key={o}
-                            type="button"
-                            disabled={i !== last}
-                            onClick={() => choose(m, o)}
-                            className="min-h-12 cursor-pointer rounded-lg bg-sky px-[18px] font-semibold text-blue-dark disabled:cursor-default disabled:opacity-50"
-                          >
-                            {o}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-
-                    {m.link && (
-                      <Link href={m.link.href} className="font-bold">
-                        {m.link.label}
-                      </Link>
-                    )}
+                {!messages.length && !initialQuestion && (
+                  <div className="msg flex flex-col items-start gap-2.5">
+                    <p className={`m-0 ${BUBBLE} ${BILLI_BUBBLE}`}>Hi, I’m Billi. Ask me about food, a doctor visit, an order or medicine.</p>
+                    <div className="flex flex-wrap gap-2">
+                      {[prompts[0], prompts[3], prompts[6]].map((p) => (
+                        <button key={p} type="button" disabled={!CHAT_URL} onClick={() => ask(p)} className={CHOICE}>
+                          {p}
+                        </button>
+                      ))}
+                    </div>
                   </div>
+                )}
+                {messages.map((m) => (
+                  <ChatMessage
+                    key={m.id}
+                    message={m}
+                    canApprove={m === last && !busy}
+                    onApprove={(id, approved) => void addToolApprovalResponse({ id, approved })}
+                  />
                 ))}
-                {typing && (
+                {waiting && (
                   <div className="flex gap-1.5 rounded-[18px] bg-mist px-[22px] py-4 self-start" aria-hidden="true">
                     {[0, 1, 2].map((d) => (
                       <span key={d} className="dot block size-2 rounded-full bg-muted" style={{ animationDelay: `${d * 0.15}s` }} />
                     ))}
                   </div>
                 )}
+                {!CHAT_URL && <p role="alert" className="m-0 text-muted">Chat isn’t set up yet. Add the AgentBlit settings from .env.example and restart.</p>}
+                {error && (
+                  <div role="alert" className="flex flex-col items-start gap-2.5">
+                    <p className={`m-0 ${BUBBLE} ${BILLI_BUBBLE}`}>Sorry, I couldn’t finish that reply.</p>
+                    <button type="button" onClick={() => void regenerate()} className={CHOICE}>
+                      Try again
+                    </button>
+                  </div>
+                )}
               </div>
 
-            <AskForm draft={draft} setDraft={setDraft} placeholder="Ask anything" onAsk={ask} />
+            <AskForm draft={draft} setDraft={setDraft} placeholder="Ask anything" onAsk={ask} onStop={busy ? () => void stop() : undefined} />
           </div>
 
           <aside aria-label="Your cats" className="hidden min-h-0 w-[340px] shrink-0 flex-col border-l border-[#DCE1E7] bg-mist p-5 lg:flex">
@@ -698,16 +476,9 @@ function AskBilliChat({ initialQuestion, data }: { initialQuestion: string; data
               className="mt-5 min-h-0 flex-1 flex-col [&:not([hidden])]:flex"
             >
               {sortedCount === 0 ? (
-                <p className="mt-0 text-muted">Food, toys, medicine and doctor visits you sort out here will show up in this list.</p>
+                <p className="mt-0 text-muted">Food, toys and medicine you add to your cart will show up in this list.</p>
               ) : (
                 <ul className="flex min-h-0 list-none flex-col gap-2 overflow-y-auto p-0">
-                  {sorted.map((d) => (
-                    <li key={d.key} className="shrink-0 rounded-md bg-white px-4 py-3">
-                      <span className="text-xs font-bold tracking-wide text-blue-dark uppercase">{d.kind}</span>
-                      <strong className="block">{d.label}</strong>
-                      <span className="text-muted">{d.info}</span>
-                    </li>
-                  ))}
                   {cartItems.map((l) => (
                     <li key={l.key} className="flex shrink-0 items-center gap-3 rounded-md bg-white py-2.5 pr-2.5 pl-4">
                       <div className="min-w-0 flex-1 leading-tight">
