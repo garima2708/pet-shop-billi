@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #1b2430;
+  --color-muted: #5b6472;
+  --color-blue: #1f6feb;
+  --color-blue-dark: #1a5fd0;
+  --color-sky: #eaf2fe;
+  --color-mist: #f4f5f7;
+  --color-line: #e3e7ec;
+  --color-edge: #d5dae1;
+  --color-orange: #f58a1f;
+  --color-rust: #b85a00;
+  --color-sun: #ffd25a;
+}
+
+@theme inline {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+a:hover {
+  color: var(--color-blue-dark);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+/* Motion from the design */
+.pic {
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.card:hover .pic {
+  transform: translateY(-8px) rotate(-4deg);
+}
+.press {
+  transition: transform 0.2s;
+}
+.press:hover {
+  transform: translateY(-3px);
+}
+.press:active {
+  transform: scale(0.95);
+}
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.msg {
+  animation: rise 0.4s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.dot {
+  animation: hop 0.9s ease-in-out infinite;
+}
+.bump {
+  animation: bump 0.35s ease-out;
+}
+.cat-tail {
+  transform-box: view-box;
+  transform-origin: 462px 316px;
+  animation: sway 3.6s ease-in-out infinite;
+}
+.cat-head {
+  transform-box: view-box;
+  transform-origin: 159px 232px;
+  animation: nod 7s ease-in-out infinite;
+}
+.cat-ear {
+  transform-box: view-box;
+  transform-origin: 226px 66px;
+  animation: twitch 5s ease-in-out infinite;
+}
+.cat-loaf {
+  transform-box: view-box;
+  transform-origin: 262px 340px;
+  animation: breathe 3.6s ease-in-out infinite;
+}
+.cat-blink {
+  transform-box: view-box;
+  transform-origin: 159px 136px;
+  animation: blink 4.5s infinite;
+}
+@keyframes blink {
+  0%, 93%, 100% { transform: none; }
+  96% { transform: scaleY(0.1); }
+}
+@keyframes hop {
+  30% { transform: translateY(-7px); }
+  60% { transform: none; }
+}
+@keyframes sway {
+  50% { transform: rotate(-16deg); }
+}
+@keyframes nod {
+  0%, 60%, 100% { transform: none; }
+  75% { transform: rotate(-4deg); }
+}
+@keyframes twitch {
+  0%, 84%, 92%, 100% { transform: none; }
+  88%, 96% { transform: rotate(9deg); }
+}
+@keyframes breathe {
+  50% { transform: scaleY(1.025); }
+}
+@keyframes rise {
+  from { transform: translateY(36px); }
+}
+@keyframes bump {
+  40% { transform: scale(1.18); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

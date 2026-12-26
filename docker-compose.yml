@@ -1,0 +1,22 @@
+# Local Postgres for billi. Port 5433 on this machine, because 5432 is taken.
+services:
+  db:
+    image: postgres:17
+    container_name: billi_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: billi
+      POSTGRES_PASSWORD: billi
+      POSTGRES_DB: billi
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - billi_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U billi -d billi"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  billi_pgdata:
