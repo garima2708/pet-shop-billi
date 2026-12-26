@@ -71,18 +71,17 @@ Every error from the API's own endpoints (everything except the `/api/auth/*` on
 Public: no token needed. Stock is live.
 
 ### `GET /api/products`
-Searches and lists products on sale. All query parameters are optional:
+Lists products on sale, with optional filters. All query parameters are optional:
 
 | Parameter | Meaning |
 |---|---|
-| `q` | Words to search for. Every word must appear in the name, brand, subtype or description; name and brand matches come first. |
 | `category` | `food`, `litter`, `toys` or `pharmacy` |
 | `foodType` | `wet`, `dry`, `toppers`, `freeze-dried`, `raw`, `trial`, `vet-diet` or `treats` |
 | `lifeStage` | `kitten`, `adult` or `senior` |
 | `inStock` | `true` for products with at least one variant in stock; `false` for sold-out products |
 | `limit`, `offset` | Page size 1–100 (default 20) and starting position (default 0) |
 
-Returns `{ products: [ProductSummary], total, nextOffset }`. For the next page, pass `nextOffset` as `offset`; it is `null` on the last page. Unknown values return `400 invalid_query`.
+Returns `{ products: [ProductSummary], total, nextOffset }`. For the next page, pass `nextOffset` as `offset`; it is `null` on the last page. Unknown parameters or values return `400 invalid_query`.
 
 **ProductSummary:**
 ```json

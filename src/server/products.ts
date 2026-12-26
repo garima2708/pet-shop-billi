@@ -1,4 +1,4 @@
-// The catalogue for API clients: search and list products with their buyable
+// The catalogue for API clients: filter and list products with their buyable
 // variants (SKUs, prices, stock), and one product in full. Read live from Postgres,
 // so stock is current. The website's pages use lib/catalog.ts instead.
 import { and, asc, eq, inArray, sql, type SQL } from "drizzle-orm";
@@ -7,8 +7,8 @@ import { db } from "@/db";
 import * as s from "@/db/schema";
 import { badRequest, notFound } from "./http";
 
-export const productQuery = z.object({
-  q: z.string().trim().max(100).optional(),
+// Strict: a parameter not listed here is a 400, not silently ignored.
+export const productQuery = z.strictObject({
   category: z.enum(s.productCategory.enumValues).optional(),
   foodType: z.string().trim().max(50).optional(), // food_types.slug: wet, dry, treats…
   lifeStage: z.enum(s.lifeStage.enumValues).optional(),
@@ -25,8 +25,6 @@ export function parseProductQuery(params: URLSearchParams) {
   }
   return parsed.data;
 }
-
-const escapeLike = (v: string) => v.replace(/[\\%_]/g, (c) => `\\${c}`);
 
 const summaryColumns = {
   id: s.products.id,
@@ -113,22 +111,10 @@ export async function listProducts(query: z.infer<typeof productQuery>) {
       sql`${query.inStock ? sql`` : sql`NOT`} EXISTS (SELECT 1 FROM product_variants v WHERE v.product_id = "products"."id" AND v.stock > 0)`,
     );
   }
-  // Every word must appear in the name, brand, subtype or description.
-  const words = (query.q ?? "").split(/\s+/).filter(Boolean).slice(0, 8);
-  for (const w of words) {
-    const like = `%${escapeLike(w)}%`;
-    where.push(
-      sql`(${s.products.name} ILIKE ${like} OR ${s.brands.name} ILIKE ${like} OR coalesce(${s.products.subtype}, '') ILIKE ${like} OR ${s.products.description} ILIKE ${like})`,
-    );
-  }
   const filter = and(...where);
-  // Name matches rank above description-only matches.
-  const nameHits = words.length
-    ? sql`(${sql.join(words.map((w) => sql`(${s.products.name} || ' ' || ${s.brands.name}) ILIKE ${`%${escapeLike(w)}%`}`), sql` AND `)}) DESC`
-    : sql`1`;
 
   const [rows, [{ total }]] = await Promise.all([
-    baseQuery().where(filter).orderBy(nameHits, asc(s.products.id)).limit(query.limit).offset(query.offset),
+    baseQuery().where(filter).orderBy(asc(s.products.id)).limit(query.limit).offset(query.offset),
     db
       .select({ total: sql<number>`count(*)::int` })
       .from(s.products)
