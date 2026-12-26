@@ -222,6 +222,9 @@ function ChatMessage({ message, canApprove, onApprove }: { message: UIMessage; c
   );
 }
 
+// 128 random bits as hex. (crypto.randomUUID is missing on plain http, such as a phone on the LAN.)
+const randomId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+
 // The /ask page: reads the question from the link. A new question starts a new chat.
 export function AskBilliFromUrl({ data }: { data: AskData }) {
   const q = useSearchParams().get("q")?.trim() ?? "";
@@ -233,7 +236,9 @@ function AskBilliChat({ initialQuestion, data }: { initialQuestion: string; data
   const getProduct = (slug: string) => products[slug];
   // One thread per chat; AgentBlit stores the history under this id.
   const [threadId] = useState(() => generateId());
-  const [transport] = useState(() => new DefaultChatTransport({ api: CHAT_URL ?? "" }));
+  // AgentBlit only lets a thread's owner continue it. Its own visitor cookie isn't sent from
+  // our site, so every message must carry the same id. Random, so nobody can guess it.
+  const [transport] = useState(() => new DefaultChatTransport({ api: CHAT_URL ?? "", headers: { "X-Agentblit-User": randomId() } }));
   const { messages, sendMessage, status, stop, error, clearError, regenerate, addToolApprovalResponse } = useChat({
     id: threadId,
     transport,
