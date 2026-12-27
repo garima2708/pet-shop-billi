@@ -20,6 +20,7 @@ import type { Product, RegularBuy } from "@/lib/catalog-types";
 import { dollars } from "@/lib/format";
 import { useCart, type CartLine } from "./cart";
 import { CartStepper } from "./CartStepper";
+import { ChatApp, chatApps, type Bridge } from "./ChatApp";
 import { BilliFace, HeroCat } from "./HeroCat";
 import { ProductArt } from "./ProductArt";
 
@@ -196,12 +197,26 @@ function BilliSays({ children }: { children: React.ReactNode }) {
 
 const needsApproval = (part: UIMessage["parts"][number]) => isToolUIPart(part) && part.state === "approval-requested" && !part.approval.isAutomatic;
 
+type ChatMessageProps = {
+  message: UIMessage;
+  live: boolean; // still being written
+  canApprove: boolean;
+  onApprove: (id: string, approved: boolean) => void;
+  bridge: Bridge;
+  onAppMessage: (text: string) => void;
+};
+
 // One message: the customer's words as typed, Billi's as markdown, plus any action
-// the agent needs a yes for.
-function ChatMessage({ message, canApprove, onApprove }: { message: UIMessage; canApprove: boolean; onApprove: (id: string, approved: boolean) => void }) {
+// the agent needs a yes for and any cards it shows (product lists and so on).
+function ChatMessage({ message, live, canApprove, onApprove, bridge, onAppMessage }: ChatMessageProps) {
   const me = message.role === "user";
+  // Cards go below the text once the reply is written. They then stay, even if the reply
+  // carries on after an approval, so what was picked in them isn't lost.
+  const [settled, setSettled] = useState(!live);
+  if (!live && !settled) setSettled(true);
+  const apps = me || !settled ? [] : chatApps(message);
   // A reply starts out empty; the typing dots stand in until there is something to show.
-  if (!me && !message.parts.some((p) => (p.type === "text" && p.text) || needsApproval(p))) return null;
+  if (!me && !apps.length && !message.parts.some((p) => (p.type === "text" && p.text) || needsApproval(p))) return null;
   const parts = (
     <>
       {message.parts.map((part, i) => {
@@ -234,6 +249,9 @@ function ChatMessage({ message, canApprove, onApprove }: { message: UIMessage; c
           );
         return null;
       })}
+      {apps.map((app) => (
+        <ChatApp key={app.toolCallId} app={app} bridge={bridge} onMessage={onAppMessage} />
+      ))}
     </>
   );
   return me ? <div className="msg flex flex-col items-end gap-2.5">{parts}</div> : <BilliSays>{parts}</BilliSays>;
@@ -255,7 +273,9 @@ function AskBilliChat({ initialQuestion, data }: { initialQuestion: string; data
   const [threadId] = useState(() => generateId());
   // AgentBlit only lets a thread's owner continue it. Its own visitor cookie isn't sent from
   // our site, so every message must carry the same id. Random, so nobody can guess it.
-  const [transport] = useState(() => new DefaultChatTransport({ api: CHAT_URL ?? "", headers: { "X-Agentblit-User": randomId() } }));
+  const [headers] = useState(() => ({ "X-Agentblit-User": randomId() }));
+  const [transport] = useState(() => new DefaultChatTransport({ api: CHAT_URL ?? "", headers }));
+  const [bridge] = useState<Bridge>(() => ({ url: `${API_BASE}/api/v2/agents/${AGENT_ID}/threads/${threadId}/apps/bridge`, headers }));
   const { messages, sendMessage, status, stop, error, clearError, regenerate, addToolApprovalResponse } = useChat({
     id: threadId,
     transport,
@@ -318,6 +338,22 @@ function AskBilliChat({ initialQuestion, data }: { initialQuestion: string; data
   };
 
   const last = messages.at(-1);
+
+  // A message sent from a card waits its turn: AgentBlit refuses one mid-reply, and one sent
+  // during an open approval could cancel it.
+  const [held, setHeld] = useState<string[]>([]);
+  const canSendHeld = held.length > 0 && !busy && !last?.parts.some(needsApproval);
+  useEffect(() => {
+    if (!canSendHeld) return;
+    // Deferred so an automatic resume after an approval gets to start first.
+    const id = setTimeout(() => {
+      setHeld((h) => h.slice(1));
+      clearError();
+      void sendMessage({ text: held[0] });
+    }, 0);
+    return () => clearTimeout(id);
+  }, [canSendHeld, held, clearError, sendMessage]);
+
   // Waiting = nothing to read yet; once text arrives the reply itself shows progress.
   const waiting = busy && !(last?.role === "assistant" && last.parts.some((p) => p.type === "text" && p.text));
 
@@ -368,6 +404,9 @@ function AskBilliChat({ initialQuestion, data }: { initialQuestion: string; data
                   <ChatMessage
                     key={m.id}
                     message={m}
+                    live={m === last && busy}
+                    bridge={bridge}
+                    onAppMessage={(text) => setHeld((h) => [...h, text])}
                     canApprove={m === last && !busy}
                     onApprove={(id, approved) => void addToolApprovalResponse({ id, approved })}
                   />
