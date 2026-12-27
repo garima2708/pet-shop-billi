@@ -53,3 +53,19 @@ export function CatFace({ coat, mark, size = 56 }: { coat: string; mark: string;
     </svg>
   );
 }
+
+// Billi's own face, shown beside replies in the chat.
+export function BilliFace({ size = 40 }: { size?: number }) {
+  return (
+    <svg viewBox="42 37 84 84" width={size} height={size} aria-hidden="true" className="block shrink-0">
+      <path d="M51 82 L49 38 L73 54 H95 L119 38 L117 82 C119 107 104 121 84 121 C64 121 49 107 51 82 Z" fill="#F58A1F" />
+      <path d="M84 55 V67 M73 56 L75 67 M95 56 L93 67" stroke="#B85A00" strokeWidth="4.5" strokeLinecap="round" />
+      <circle cx="68" cy="83" r="8.5" fill="#FFFFFF" />
+      <circle cx="100" cy="83" r="8.5" fill="#FFFFFF" />
+      <circle cx="68" cy="83" r="5" fill="#1B2430" />
+      <circle cx="100" cy="83" r="5" fill="#1B2430" />
+      <ellipse cx="84" cy="101" rx="15.5" ry="10" fill="#FFFFFF" />
+      <path d="M78.5 96 H89.5 L84 102.5 Z" fill="#1B2430" />
+    </svg>
+  );
+}

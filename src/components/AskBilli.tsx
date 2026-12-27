@@ -20,7 +20,7 @@ import type { Product, RegularBuy } from "@/lib/catalog-types";
 import { dollars } from "@/lib/format";
 import { useCart, type CartLine } from "./cart";
 import { CartStepper } from "./CartStepper";
-import { HeroCat } from "./HeroCat";
+import { BilliFace, HeroCat } from "./HeroCat";
 import { ProductArt } from "./ProductArt";
 
 // Ask Billi: the cat-care chat. Replies come from an AgentBlit agent over its chat v2 API
@@ -43,7 +43,7 @@ const prompts = [
   "Book a doctor for tomorrow morning",
   "My kitten won’t touch her food",
   "Return the cans she refused",
-  "Buy her usual litter",
+  "Buy her usual food",
   "Refill her flea drops",
   "Why does he hide under the bed?",
   "Where is my order?",
@@ -182,12 +182,28 @@ const BUBBLE = "max-w-[34em] px-[22px] py-[13px] text-lg";
 const BILLI_BUBBLE = "rounded-[18px_18px_18px_4px] bg-mist";
 const CHOICE = "min-h-12 cursor-pointer rounded-lg bg-sky px-[18px] font-semibold text-blue-dark disabled:cursor-default disabled:opacity-50";
 
+// Something Billi says, with Billi's face beside it.
+function BilliSays({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="msg flex items-start gap-2.5 sm:gap-4">
+      <div className="mt-1.5 shrink-0 max-sm:[&_svg]:size-8">
+        <BilliFace />
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col items-start gap-2.5">{children}</div>
+    </div>
+  );
+}
+
+const needsApproval = (part: UIMessage["parts"][number]) => isToolUIPart(part) && part.state === "approval-requested" && !part.approval.isAutomatic;
+
 // One message: the customer's words as typed, Billi's as markdown, plus any action
 // the agent needs a yes for.
 function ChatMessage({ message, canApprove, onApprove }: { message: UIMessage; canApprove: boolean; onApprove: (id: string, approved: boolean) => void }) {
   const me = message.role === "user";
-  return (
-    <div className={`msg flex flex-col gap-2.5 ${me ? "items-end" : "items-start"}`}>
+  // A reply starts out empty; the typing dots stand in until there is something to show.
+  if (!me && !message.parts.some((p) => (p.type === "text" && p.text) || needsApproval(p))) return null;
+  const parts = (
+    <>
       {message.parts.map((part, i) => {
         if (part.type === "text" && part.text)
           return me ? (
@@ -201,7 +217,7 @@ function ChatMessage({ message, canApprove, onApprove }: { message: UIMessage; c
               </Markdown>
             </div>
           );
-        if (isToolUIPart(part) && part.state === "approval-requested" && !part.approval.isAutomatic)
+        if (isToolUIPart(part) && part.state === "approval-requested" && needsApproval(part))
           return (
             <div key={part.toolCallId} className="w-full max-w-[480px] rounded-[10px] px-6 py-4 shadow-[inset_0_0_0_1px_#D5DAE1]">
               <p className="m-0 font-bold">Allow Billi to use “{getToolName(part)}”?</p>
@@ -218,8 +234,9 @@ function ChatMessage({ message, canApprove, onApprove }: { message: UIMessage; c
           );
         return null;
       })}
-    </div>
+    </>
   );
+  return me ? <div className="msg flex flex-col items-end gap-2.5">{parts}</div> : <BilliSays>{parts}</BilliSays>;
 }
 
 // 128 random bits as hex. (crypto.randomUUID is missing on plain http, such as a phone on the LAN.)
@@ -303,42 +320,40 @@ function AskBilliChat({ initialQuestion, data }: { initialQuestion: string; data
   const last = messages.at(-1);
   // Waiting = nothing to read yet; once text arrives the reply itself shows progress.
   const waiting = busy && !(last?.role === "assistant" && last.parts.some((p) => p.type === "text" && p.text));
-  const spoken = waiting ? "Let me look." : error ? "Something went wrong." : messages.length ? "Here to help." : "I’m up. What do you need?";
 
   return (
     // Exactly the screen below the header; only the message list scrolls.
     <section ref={sectionRef} className="h-[calc(100svh-80px)] overflow-hidden bg-white" style={fit ? { height: fit } : undefined}>
       <h1 className="sr-only">Ask Billi</h1>
-      <div className="mx-auto flex h-full max-w-[1280px] flex-col px-6 py-5 md:pt-4">
-        <div className="hidden min-h-0 shrink-0 items-end justify-end gap-x-10 md:flex">
-          <p className="msg m-0 min-w-0 flex-1 self-center font-display text-[clamp(30px,min(4.4vw,6vh),60px)] leading-none font-extrabold tracking-[-0.035em]" aria-live="polite">
-            {spoken}
-          </p>
-          <div className="relative z-2 -mb-0.5 w-[min(320px,23vh,30vw)] shrink-0">
-            <HeroCat awake />
-          </div>
-        </div>
-
+      <div className="mx-auto flex h-full max-w-[1280px] flex-col px-6 py-5">
         <div className="flex min-h-0 flex-1 overflow-hidden rounded-md bg-white shadow-[0_0_0_1px_#DCE1E7,0_18px_40px_-24px_rgba(27,36,48,0.35)]">
           <div
             id="agent"
-            className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 bg-white p-[clamp(18px,2.6vw,36px)] md:gap-5"
+            className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 bg-white p-[clamp(18px,2.6vw,36px)] pt-0 md:gap-5"
           >
-            <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[#DCE1E7] pb-4">
-                <div className="leading-tight">
-                  <h2 className="m-0 font-display text-[28px] leading-none font-extrabold tracking-[-0.03em]">Billi</h2>
-                  <p aria-live="polite" className="mt-1.5 text-base text-muted">
-                    {busy ? "Typing…" : "Your cat care agent"}
+            {/* Runs edge to edge. */}
+            <div className="-mx-[clamp(18px,2.6vw,36px)] flex h-22 shrink-0 items-center justify-between gap-4 border-b border-[#DCE1E7] px-[clamp(18px,2.6vw,36px)]">
+              <div className="flex h-full min-w-0 items-center gap-4">
+                {/* Small screens have no side panel, so the cat loafs on the line under the header. */}
+                <div className="w-16 shrink-0 self-end lg:hidden">
+                  <HeroCat awake />
+                </div>
+                <div className="min-w-0">
+                  <h2 className="m-0 font-display text-2xl leading-none font-extrabold tracking-[-0.03em]">Billi</h2>
+                  <p aria-live="polite" className="mt-2 mb-0 truncate text-[15px] leading-tight text-muted">
+                    {/* No room for the tagline on phones. */}
+                    {busy ? "Typing…" : <span className="max-sm:hidden">Your cat care agent</span>}
                   </p>
                 </div>
-                <Link href="/" className="press inline-flex min-h-12 items-center rounded-lg bg-mist px-[22px] font-bold text-ink no-underline">
-                  Close chat
-                </Link>
               </div>
+              <Link href="/" className="press inline-flex min-h-10 shrink-0 items-center rounded-md bg-mist px-4 text-[15px] font-bold text-ink no-underline">
+                Close chat
+              </Link>
+            </div>
 
               <div ref={logRef} role="log" aria-label="Chat with Billi" tabIndex={0} className="flex min-h-0 flex-1 flex-col gap-[18px] overflow-y-auto pr-2">
                 {!messages.length && !initialQuestion && (
-                  <div className="msg flex flex-col items-start gap-2.5">
+                  <BilliSays>
                     <p className={`m-0 ${BUBBLE} ${BILLI_BUBBLE}`}>Hi, I’m Billi. Ask me about food, a doctor visit, an order or medicine.</p>
                     <div className="flex flex-wrap gap-2">
                       {[prompts[0], prompts[3], prompts[6]].map((p) => (
@@ -347,7 +362,7 @@ function AskBilliChat({ initialQuestion, data }: { initialQuestion: string; data
                         </button>
                       ))}
                     </div>
-                  </div>
+                  </BilliSays>
                 )}
                 {messages.map((m) => (
                   <ChatMessage
@@ -358,19 +373,23 @@ function AskBilliChat({ initialQuestion, data }: { initialQuestion: string; data
                   />
                 ))}
                 {waiting && (
-                  <div className="flex gap-1.5 rounded-[18px] bg-mist px-[22px] py-4 self-start" aria-hidden="true">
-                    {[0, 1, 2].map((d) => (
-                      <span key={d} className="dot block size-2 rounded-full bg-muted" style={{ animationDelay: `${d * 0.15}s` }} />
-                    ))}
-                  </div>
+                  <BilliSays>
+                    <div className={`flex gap-1.5 px-[22px] py-[22px] ${BILLI_BUBBLE}`} aria-hidden="true">
+                      {[0, 1, 2].map((d) => (
+                        <span key={d} className="dot block size-2 rounded-full bg-muted" style={{ animationDelay: `${d * 0.15}s` }} />
+                      ))}
+                    </div>
+                  </BilliSays>
                 )}
                 {!CHAT_URL && <p role="alert" className="m-0 text-muted">Chat isn’t set up yet. Add the AgentBlit settings from .env.example and restart.</p>}
                 {error && (
-                  <div role="alert" className="flex flex-col items-start gap-2.5">
-                    <p className={`m-0 ${BUBBLE} ${BILLI_BUBBLE}`}>Sorry, I couldn’t finish that reply.</p>
-                    <button type="button" onClick={() => void regenerate()} className={CHOICE}>
-                      Try again
-                    </button>
+                  <div role="alert">
+                    <BilliSays>
+                      <p className={`m-0 ${BUBBLE} ${BILLI_BUBBLE}`}>Sorry, I couldn’t finish that reply.</p>
+                      <button type="button" onClick={() => void regenerate()} className={CHOICE}>
+                        Try again
+                      </button>
+                    </BilliSays>
                   </div>
                 )}
               </div>
@@ -379,6 +398,10 @@ function AskBilliChat({ initialQuestion, data }: { initialQuestion: string; data
           </div>
 
           <aside aria-label="Your cats" className="hidden min-h-0 w-[340px] shrink-0 flex-col border-l border-[#DCE1E7] bg-mist p-5 lg:flex">
+            {/* Loafs on the tabs at the panel's edge, so its tail hangs clear of their labels. */}
+            <div className="pointer-events-none relative z-2 -mr-5 -mb-0.5 w-[min(300px,23vh)] shrink-0 self-end">
+              <HeroCat awake />
+            </div>
             <div
               role="tablist"
               aria-label="Your cats"
