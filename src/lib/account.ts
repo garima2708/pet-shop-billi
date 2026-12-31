@@ -6,6 +6,7 @@ import { io } from "next/cache";
 import { db } from "@/db";
 import * as s from "@/db/schema";
 import { CLINIC_TZ, ensureSlots, LEAD_HOURS } from "@/server/availability";
+import { chatUserId } from "@/server/chat-token";
 import { recentOrdersWithLines } from "@/server/orders";
 import type { AskData } from "@/components/AskBilli";
 import { getProducts, productsBySlugs } from "./catalog";
@@ -203,12 +204,12 @@ export async function getOpenDays(count = 6): Promise<Record<string, OpenDay[]>>
 // What Ask Billi's side panel shows: the customer's cats and what they usually get.
 // Signed-out visitors get neither.
 export async function getAskData(userId: number | null): Promise<AskData> {
-  if (!userId) return { signedIn: false, cats: [], regularBuys: {}, products: {} };
+  if (!userId) return { signedIn: false, chatUserId: null, cats: [], regularBuys: {}, products: {} };
   const [cats, regularBuys] = await Promise.all([
     db.select({ name: s.cats.name }).from(s.cats).where(eq(s.cats.userId, userId)).orderBy(asc(s.cats.createdAt), asc(s.cats.id)),
     getRegularBuys(userId),
   ]);
   const products: Record<string, Product> = {};
   for (const p of await productsBySlugs(Object.values(regularBuys).flat().map((r) => r.slug))) products[p.slug] = p;
-  return { signedIn: true, cats, regularBuys, products };
+  return { signedIn: true, chatUserId: chatUserId(userId), cats, regularBuys, products };
 }

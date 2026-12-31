@@ -17,6 +17,7 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { cartLineFor } from "@/lib/cart-line";
 import type { Product, RegularBuy } from "@/lib/catalog-types";
+import { createChatFetch } from "@/lib/chat-fetch";
 import { dollars } from "@/lib/format";
 import { useCart, type CartLine } from "./cart";
 import { CartStepper } from "./CartStepper";
@@ -34,6 +35,7 @@ const CHAT_URL = API_BASE && AGENT_ID ? `${API_BASE}/api/v2/agents/${AGENT_ID}/c
 
 export type AskData = {
   signedIn: boolean;
+  chatUserId: string | null; // who AgentBlit sees; null when signed out
   cats: { name: string }[];
   regularBuys: Record<string, RegularBuy[]>;
   products: Record<string, Product>; // every product in regularBuys
@@ -257,13 +259,11 @@ function ChatMessage({ message, live, canApprove, onApprove, bridge, onAppMessag
   return me ? <div className="msg flex flex-col items-end gap-2.5">{parts}</div> : <BilliSays>{parts}</BilliSays>;
 }
 
-// 128 random bits as hex. (crypto.randomUUID is missing on plain http, such as a phone on the LAN.)
-const randomId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
-
 // The /ask page: reads the question from the link. A new question starts a new chat.
 export function AskBilliFromUrl({ data }: { data: AskData }) {
   const q = useSearchParams().get("q")?.trim() ?? "";
-  return <AskBilliChat key={q} initialQuestion={q} data={data} />;
+  // Also a new chat when someone else signs in: a thread belongs to one user.
+  return <AskBilliChat key={`${data.chatUserId ?? ""}:${q}`} initialQuestion={q} data={data} />;
 }
 
 function AskBilliChat({ initialQuestion, data }: { initialQuestion: string; data: AskData }) {
@@ -271,11 +271,10 @@ function AskBilliChat({ initialQuestion, data }: { initialQuestion: string; data
   const getProduct = (slug: string) => products[slug];
   // One thread per chat; AgentBlit stores the history under this id.
   const [threadId] = useState(() => generateId());
-  // AgentBlit only lets a thread's owner continue it. Its own visitor cookie isn't sent from
-  // our site, so every message must carry the same id. Random, so nobody can guess it.
-  const [headers] = useState(() => ({ "X-Agentblit-User": randomId() }));
-  const [transport] = useState(() => new DefaultChatTransport({ api: CHAT_URL ?? "", headers }));
-  const [bridge] = useState<Bridge>(() => ({ url: `${API_BASE}/api/v2/agents/${AGENT_ID}/threads/${threadId}/apps/bridge`, headers }));
+  // Adds the bearer token that tells AgentBlit who is chatting; only a thread's owner can continue it.
+  const [chatFetch] = useState(() => createChatFetch());
+  const [transport] = useState(() => new DefaultChatTransport({ api: CHAT_URL ?? "", fetch: chatFetch }));
+  const [bridge] = useState<Bridge>(() => ({ url: `${API_BASE}/api/v2/agents/${AGENT_ID}/threads/${threadId}/apps/bridge`, fetch: chatFetch }));
   const { messages, sendMessage, status, stop, error, clearError, regenerate, addToolApprovalResponse } = useChat({
     id: threadId,
     transport,

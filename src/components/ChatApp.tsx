@@ -17,7 +17,8 @@ export type ChatAppData = {
   output?: Record<string, unknown>;
 };
 
-export type Bridge = { url: string; headers: Record<string, string> };
+// fetch: adds the chat's bearer token (lib/chat-fetch.ts).
+export type Bridge = { url: string; fetch: typeof fetch };
 
 // The cards in a message.
 export function chatApps(message: UIMessage): ChatAppData[] {
@@ -43,9 +44,9 @@ class BridgeError extends Error {
 }
 
 async function callBridge<T>(bridge: Bridge, app: ChatAppData, method: string, params: unknown, extra?: { approved?: boolean; signal?: AbortSignal }): Promise<T> {
-  const res = await fetch(bridge.url, {
+  const res = await bridge.fetch(bridge.url, {
     method: "POST",
-    headers: { ...bridge.headers, "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       connector_key: app.connectorKey,
       tool_call_id: app.toolCallId,
